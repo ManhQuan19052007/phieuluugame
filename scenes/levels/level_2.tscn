@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://tpveixfjla0v"]
+
+[ext_resource type="PackedScene" uid="uid://d0hrdvf6wufuq" path="res://scenes/levels/level_1.tscn" id="1_g2h2n"]
+[ext_resource type="PackedScene" uid="uid://cunm52qbmr6kc" path="res://scenes/slime.tscn" id="2_ra442"]
+
+[node name="LevelRoot" unique_id=1758327190 instance=ExtResource("1_g2h2n")]
+
+[node name="Slime" parent="." index="3" unique_id=121283764]
+position = Vector2(718, 307)
+
+[node name="Slime2" parent="." index="4" unique_id=1244783250 instance=ExtResource("2_ra442")]
+position = Vector2(1194, 836)
+
+[node name="Slime3" parent="." index="5" unique_id=1574751190 instance=ExtResource("2_ra442")]
+position = Vector2(1563, 338)

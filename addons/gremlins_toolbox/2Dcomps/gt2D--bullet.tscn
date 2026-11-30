@@ -1,0 +1,71 @@
+[gd_scene load_steps=2 format=3 uid="uid://cfs0ptjxssa6s"]
+
+[sub_resource type="GDScript" id="GDScript_m77ug"]
+script/source = "#supposed to work with the damageable component from the same plugin
+extends Area2D
+
+##The speed of the bullet
+@export var speed : float = 300
+##The damage that the bullet will do to a physical node in the \"damageable\" group
+@export var damage : int = 1
+##If enabled, will make the bullet disappear when out of vision
+@export var disappear_out_of_screen : bool = false
+##If set to 0, will not pierce through bodies. Else, will pierce through the amount of bodies specified
+@export var pierce_through : int = 0
+##Settings used for debugging mysterious/unwanted behaviors from the bullet
+@export_group(\"Debug Settings\")
+##If checks, will print debug infos to the console
+@export var print_debug : bool = false
+##Change this name if you need the bullet to have a custom name in the debug console
+@export var debug_name : String = \"bullet\"
+
+var pierced_through : int = 0
+
+##Is emitted when the bullet is stopped by a physical body ; passes as arg the bullet global_position
+signal got_stopped(location)
+##Is emitted when the bullet pierces a body ; passes as arg1 the bullet global_position, and as arg2 the amount of bodies pierced
+signal pierced(location, amount)
+
+func _ready() -> void:
+	if print_debug:
+		print(\"Bullet comp with name [\", debug_name, \"] was spawned.\")
+
+func _process(delta: float) -> void:
+	var movement_dir = Vector2(cos(rotation), sin(rotation))
+	self.position += movement_dir * speed * delta
+
+
+func _on_body_entered(body: Node2D) -> void:
+	pierced_through += 1
+	if pierced_through > 0:
+		pierced.emit(global_position, pierced_through)
+		if print_debug:
+			print(debug_name, \" has pierced through a body. It has now pierced through \", str(pierced_through), \" bodies.\")
+	if pierced_through > pierce_through:
+		if print_debug:
+			if pierce_through == 0:
+				print(debug_name, \" has been stopped.\")
+			else:
+				print(debug_name, \" has pierced through too many bodies, namely \", str(pierced_through), \" of them.\")
+		got_stopped.emit(global_position)
+		get_parent().queue_free()
+
+func _on_area_entered(area: Area2D) -> void:
+	if area.is_in_group(\"damageable\"):
+		area.hurt(damage)
+		if print_debug:
+			print(debug_name, \" has entered damageable area, and should cause \", str(damage), \" damages\")
+
+func _on_visible_on_screen_notifier_2d_screen_exited() -> void:
+	if disappear_out_of_screen:
+		get_parent().queue_free()
+"
+
+[node name="Bullet" type="Area2D"]
+script = SubResource("GDScript_m77ug")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

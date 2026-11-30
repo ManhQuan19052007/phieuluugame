@@ -1,0 +1,88 @@
+[gd_scene load_steps=2 format=3 uid="uid://oknu3v2l5qe5"]
+
+[sub_resource type="GDScript" id="GDScript_8fodj"]
+script/source = "extends CharacterBody2D
+
+##The speed of the character, in the x axis
+@export var speed : float = 1200
+##The force of the jump
+@export var jump_speed : float = 1800
+##Uses a custom gravity force
+@export var custom_grav : bool = true
+##The force of the custom gravity. Only used if custom_gravity is true
+@export var gravity : float = 4000
+##The time it takes the character to stop
+@export_range(0.0, 1.0) var friction = 0.1
+##The time it takes the character to go to full speed
+@export_range(0.0 , 1.0) var acceleration = 0.25
+##Enables the character to be controlled in mid-air
+@export var air_control : bool = true
+##The number of jumps the character can do when not on the floor. Set to 0 to disable, and to -1 to make it infinite
+@export var jumps_on_air : int = 0
+##The action used to move left
+@export var left : String = \"left\"
+##The action used to move right
+@export var right : String = \"right\"
+##The action used to jump
+@export var jump : String = \"jump\"
+##If true, will send signal with the \"current action\" of the character, making picking the animation a breeze
+@export var send_signal : bool = false
+
+
+var action : String
+var jumps_left : int
+
+##Is emitted every frame. Passes as arg the current action of the character (\"fall\", \"idle\", \"left\" or \"right\"). Simplifies binding animations to the character
+signal update_action(action)
+
+
+
+func _physics_process(delta):
+	if is_on_floor():
+		if jumps_on_air > 0:
+			jumps_left = jumps_on_air
+	if not is_on_floor():
+		if custom_grav:
+			velocity.y += gravity * delta
+		else:
+			velocity.y += get_gravity().y * delta
+	var dir = Input.get_axis(left, right)
+	if !air_control and not is_on_floor():
+		dir = 0
+	if dir != 0:
+		velocity.x = lerp(velocity.x, dir * speed, acceleration)
+	else:
+		velocity.x = lerp(velocity.x, 0.0, friction)
+
+	move_and_slide()
+	
+	if Input.is_action_just_pressed(jump):
+		if is_on_floor():
+			_jump()
+		else:
+			if jumps_on_air == -1:
+				_jump()
+			elif jumps_on_air > 0:
+				if jumps_left > 0:
+					jumps_left -= 1
+					_jump()
+	
+	if send_signal:
+		if Input.is_action_pressed(left):
+			action = \"left\"
+		elif Input.is_action_pressed(right):
+			action = \"right\"
+		else:
+			if is_on_floor():
+				action = \"idle\"
+			else:
+				action = \"fall\"
+		
+		update_action.emit(action)
+
+func _jump():
+	velocity.y = jump_speed * -1
+"
+
+[node name="PlatformerCharacter" type="CharacterBody2D"]
+script = SubResource("GDScript_8fodj")

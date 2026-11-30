@@ -1,0 +1,31 @@
+[gd_scene load_steps=2 format=3 uid="uid://vl78lsawxaet"]
+
+[sub_resource type="GDScript" id="GDScript_2febx"]
+script/source = "@tool
+extends Node2D
+
+#Changes the z_index of the parent on startup
+
+##When clicked, sets the z index of the parent
+@export var preview : bool = true:
+	set(new):
+		_set_index()
+##If checks, will print debug infos to the console
+@export var print_debug : bool = false
+##Change this name if you need the IndexSetter to have a custom name in the debug console
+@export var debug_name : String = \"static_index_setter\"
+
+func _ready() -> void:
+	_set_index()
+
+func _set_index():
+	get_parent().z_index = self.global_position.y
+	if print_debug:
+		print(debug_name, \" set the z index to \", str(get_parent().z_index))
+"
+
+[node name="IndexSetter" type="Node2D"]
+script = SubResource("GDScript_2febx")
+preview = null
+
+[connection signal="property_list_changed" from="." to="." method="_on_property_list_changed"]

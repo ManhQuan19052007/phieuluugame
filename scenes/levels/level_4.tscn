@@ -1,0 +1,379 @@
+[gd_scene format=3 uid="uid://lvl4beachcliff"]
+
+[ext_resource type="Texture2D" path="res://Assets/images/Tiles/Grass_Middle.png" id="1_grass"]
+[ext_resource type="Texture2D" path="res://Assets/images/Tiles/Water_Middle.png" id="2_water"]
+[ext_resource type="Texture2D" path="res://Assets/images/Tiles/Path_Middle.png" id="3_path"]
+[ext_resource type="Texture2D" path="res://Assets/images/Tiles/Beach_Tile.png" id="4_beach"]
+[ext_resource type="Texture2D" path="res://Assets/images/Tiles/Cliff_Tile.png" id="5_cliff"]
+[ext_resource type="Texture2D" path="res://Assets/images/Tiles/Oak_Tree.png" id="6_oak"]
+[ext_resource type="Texture2D" path="res://Assets/images/Tiles/Outdoor_Decor_Free.png" id="7_decor"]
+[ext_resource type="PackedScene" uid="uid://r83o3fgguce1" path="res://scenes/player.tscn" id="8_player"]
+[ext_resource type="PackedScene" uid="uid://cunm52qbmr6kc" path="res://scenes/slime.tscn" id="9_slime"]
+[ext_resource type="PackedScene" uid="uid://immj0it0fua2" path="res://scenes/health_pickup.tscn" id="10_heart"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sand"]
+atlas = ExtResource("4_beach")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_flower_a"]
+atlas = ExtResource("7_decor")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_flower_b"]
+atlas = ExtResource("7_decor")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rock"]
+atlas = ExtResource("7_decor")
+region = Rect2(32, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_shell"]
+atlas = ExtResource("7_decor")
+region = Rect2(48, 16, 16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_exit"]
+size = Vector2(66, 132)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_h"]
+size = Vector2(2100, 56)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_v"]
+size = Vector2(56, 1120)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ocean"]
+size = Vector2(1900, 180)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lagoon"]
+size = Vector2(360, 220)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cliff"]
+size = Vector2(220, 200)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tree"]
+size = Vector2(46, 38)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rock"]
+size = Vector2(42, 30)
+
+[node name="LevelRoot" type="Node2D" unique_id=1758327190]
+
+[node name="Terrain" type="Node2D" parent="."]
+
+[node name="GrassField" type="Sprite2D" parent="Terrain"]
+texture_filter = 1
+position = Vector2(984, 660)
+scale = Vector2(123, 43)
+self_modulate = Color(0.9, 0.96, 0.78, 1)
+texture = ExtResource("1_grass")
+
+[node name="OceanTop" type="Sprite2D" parent="Terrain"]
+texture_filter = 1
+position = Vector2(984, 130)
+scale = Vector2(123, 17)
+self_modulate = Color(0.55, 0.78, 1, 1)
+texture = ExtResource("2_water")
+
+[node name="OceanDeep" type="Sprite2D" parent="Terrain"]
+texture_filter = 1
+position = Vector2(984, 60)
+scale = Vector2(123, 8)
+self_modulate = Color(0.32, 0.55, 0.85, 1)
+texture = ExtResource("2_water")
+
+[node name="BeachStrip" type="Sprite2D" parent="Terrain"]
+texture_filter = 1
+position = Vector2(984, 280)
+scale = Vector2(41, 4)
+texture = SubResource("AtlasTexture_sand")
+
+[node name="BeachStripWest" type="Sprite2D" parent="Terrain"]
+texture_filter = 1
+position = Vector2(180, 290)
+scale = Vector2(8, 4)
+texture = SubResource("AtlasTexture_sand")
+
+[node name="BeachStripEast" type="Sprite2D" parent="Terrain"]
+texture_filter = 1
+position = Vector2(1800, 290)
+scale = Vector2(8, 4)
+texture = SubResource("AtlasTexture_sand")
+
+[node name="LagoonWater" type="Sprite2D" parent="Terrain"]
+texture_filter = 1
+position = Vector2(560, 540)
+scale = Vector2(22, 13)
+texture = ExtResource("2_water")
+
+[node name="LagoonSand" type="Sprite2D" parent="Terrain"]
+texture_filter = 1
+position = Vector2(560, 540)
+scale = Vector2(8, 5)
+texture = SubResource("AtlasTexture_sand")
+
+[node name="CliffWest" type="Sprite2D" parent="Terrain"]
+texture_filter = 1
+position = Vector2(280, 760)
+scale = Vector2(4, 4)
+texture = ExtResource("5_cliff")
+
+[node name="CliffCenter" type="Sprite2D" parent="Terrain"]
+texture_filter = 1
+position = Vector2(1180, 800)
+scale = Vector2(4, 4)
+texture = ExtResource("5_cliff")
+
+[node name="CliffEast" type="Sprite2D" parent="Terrain"]
+texture_filter = 1
+position = Vector2(1700, 760)
+scale = Vector2(4, 4)
+texture = ExtResource("5_cliff")
+
+[node name="StartPath" type="Sprite2D" parent="Terrain"]
+texture_filter = 1
+position = Vector2(220, 460)
+scale = Vector2(20, 4)
+texture = ExtResource("3_path")
+
+[node name="MidPath" type="Sprite2D" parent="Terrain"]
+texture_filter = 1
+position = Vector2(900, 480)
+rotation = -0.05
+scale = Vector2(24, 4)
+texture = ExtResource("3_path")
+
+[node name="EastPath" type="Sprite2D" parent="Terrain"]
+texture_filter = 1
+position = Vector2(1500, 510)
+rotation = 0.18
+scale = Vector2(20, 4)
+texture = ExtResource("3_path")
+
+[node name="ExitPath" type="Sprite2D" parent="Terrain"]
+texture_filter = 1
+position = Vector2(1820, 600)
+rotation = 0.6
+scale = Vector2(14, 4)
+texture = ExtResource("3_path")
+
+[node name="Decoration" type="Node2D" parent="."]
+
+[node name="OakA" type="Sprite2D" parent="Decoration"]
+texture_filter = 1
+position = Vector2(380, 920)
+scale = Vector2(3, 3)
+texture = ExtResource("6_oak")
+
+[node name="OakB" type="Sprite2D" parent="Decoration"]
+texture_filter = 1
+position = Vector2(900, 950)
+scale = Vector2(3, 3)
+texture = ExtResource("6_oak")
+
+[node name="OakC" type="Sprite2D" parent="Decoration"]
+texture_filter = 1
+position = Vector2(1450, 930)
+scale = Vector2(3, 3)
+texture = ExtResource("6_oak")
+
+[node name="OakD" type="Sprite2D" parent="Decoration"]
+texture_filter = 1
+position = Vector2(120, 620)
+scale = Vector2(3, 3)
+texture = ExtResource("6_oak")
+
+[node name="RockA" type="Sprite2D" parent="Decoration"]
+texture_filter = 1
+position = Vector2(720, 360)
+scale = Vector2(3, 3)
+texture = SubResource("AtlasTexture_rock")
+
+[node name="RockB" type="Sprite2D" parent="Decoration"]
+texture_filter = 1
+position = Vector2(1300, 360)
+scale = Vector2(3, 3)
+texture = SubResource("AtlasTexture_rock")
+
+[node name="RockC" type="Sprite2D" parent="Decoration"]
+texture_filter = 1
+position = Vector2(1600, 600)
+scale = Vector2(3, 3)
+texture = SubResource("AtlasTexture_rock")
+
+[node name="ShellA" type="Sprite2D" parent="Decoration"]
+texture_filter = 1
+position = Vector2(560, 270)
+scale = Vector2(3, 3)
+texture = SubResource("AtlasTexture_shell")
+
+[node name="ShellB" type="Sprite2D" parent="Decoration"]
+texture_filter = 1
+position = Vector2(1100, 285)
+scale = Vector2(3, 3)
+texture = SubResource("AtlasTexture_shell")
+
+[node name="ShellC" type="Sprite2D" parent="Decoration"]
+texture_filter = 1
+position = Vector2(1450, 270)
+scale = Vector2(3, 3)
+texture = SubResource("AtlasTexture_shell")
+
+[node name="FlowersA" type="Sprite2D" parent="Decoration"]
+texture_filter = 1
+position = Vector2(300, 560)
+scale = Vector2(3, 3)
+texture = SubResource("AtlasTexture_flower_a")
+
+[node name="FlowersB" type="Sprite2D" parent="Decoration"]
+texture_filter = 1
+position = Vector2(1100, 660)
+scale = Vector2(3, 3)
+texture = SubResource("AtlasTexture_flower_b")
+
+[node name="FlowersC" type="Sprite2D" parent="Decoration"]
+texture_filter = 1
+position = Vector2(1620, 640)
+scale = Vector2(3, 3)
+texture = SubResource("AtlasTexture_flower_a")
+
+[node name="Sign" type="Label" parent="Decoration"]
+position = Vector2(140, 530)
+scale = Vector2(2, 2)
+text = "-> Beach"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Collision" type="Node2D" parent="."]
+
+[node name="NorthWall" type="StaticBody2D" parent="Collision"]
+position = Vector2(984, -28)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Collision/NorthWall"]
+shape = SubResource("RectangleShape2D_wall_h")
+
+[node name="SouthWall" type="StaticBody2D" parent="Collision"]
+position = Vector2(984, 1036)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Collision/SouthWall"]
+shape = SubResource("RectangleShape2D_wall_h")
+
+[node name="WestWall" type="StaticBody2D" parent="Collision"]
+position = Vector2(-28, 504)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Collision/WestWall"]
+shape = SubResource("RectangleShape2D_wall_v")
+
+[node name="EastWall" type="StaticBody2D" parent="Collision"]
+position = Vector2(1996, 504)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Collision/EastWall"]
+shape = SubResource("RectangleShape2D_wall_v")
+
+[node name="OceanBody" type="StaticBody2D" parent="Collision"]
+position = Vector2(984, 110)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Collision/OceanBody"]
+shape = SubResource("RectangleShape2D_ocean")
+
+[node name="LagoonBody" type="StaticBody2D" parent="Collision"]
+position = Vector2(560, 540)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Collision/LagoonBody"]
+shape = SubResource("RectangleShape2D_lagoon")
+
+[node name="CliffWestBody" type="StaticBody2D" parent="Collision"]
+position = Vector2(280, 760)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Collision/CliffWestBody"]
+shape = SubResource("RectangleShape2D_cliff")
+
+[node name="CliffCenterBody" type="StaticBody2D" parent="Collision"]
+position = Vector2(1180, 800)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Collision/CliffCenterBody"]
+shape = SubResource("RectangleShape2D_cliff")
+
+[node name="CliffEastBody" type="StaticBody2D" parent="Collision"]
+position = Vector2(1700, 760)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Collision/CliffEastBody"]
+shape = SubResource("RectangleShape2D_cliff")
+
+[node name="OakABody" type="StaticBody2D" parent="Collision"]
+position = Vector2(380, 1000)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Collision/OakABody"]
+shape = SubResource("RectangleShape2D_tree")
+
+[node name="OakBBody" type="StaticBody2D" parent="Collision"]
+position = Vector2(900, 1030)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Collision/OakBBody"]
+shape = SubResource("RectangleShape2D_tree")
+
+[node name="OakCBody" type="StaticBody2D" parent="Collision"]
+position = Vector2(1450, 1010)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Collision/OakCBody"]
+shape = SubResource("RectangleShape2D_tree")
+
+[node name="OakDBody" type="StaticBody2D" parent="Collision"]
+position = Vector2(120, 700)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Collision/OakDBody"]
+shape = SubResource("RectangleShape2D_tree")
+
+[node name="RockABody" type="StaticBody2D" parent="Collision"]
+position = Vector2(720, 360)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Collision/RockABody"]
+shape = SubResource("RectangleShape2D_rock")
+
+[node name="RockBBody" type="StaticBody2D" parent="Collision"]
+position = Vector2(1300, 360)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Collision/RockBBody"]
+shape = SubResource("RectangleShape2D_rock")
+
+[node name="RockCBody" type="StaticBody2D" parent="Collision"]
+position = Vector2(1600, 600)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Collision/RockCBody"]
+shape = SubResource("RectangleShape2D_rock")
+
+[node name="Player" parent="." unique_id=687468597 instance=ExtResource("8_player")]
+position = Vector2(110, 460)
+
+[node name="Slime" parent="." unique_id=121283764 instance=ExtResource("9_slime")]
+position = Vector2(500, 460)
+
+[node name="Slime2" parent="." unique_id=1244783250 instance=ExtResource("9_slime")]
+position = Vector2(820, 480)
+
+[node name="Slime3" parent="." unique_id=1574751190 instance=ExtResource("9_slime")]
+position = Vector2(1100, 460)
+
+[node name="Slime4" parent="." instance=ExtResource("9_slime")]
+position = Vector2(1450, 500)
+
+[node name="Slime5" parent="." instance=ExtResource("9_slime")]
+position = Vector2(800, 680)
+
+[node name="Slime6" parent="." instance=ExtResource("9_slime")]
+position = Vector2(1300, 680)
+
+[node name="Slime7" parent="." instance=ExtResource("9_slime")]
+position = Vector2(1700, 500)
+
+[node name="Exit" type="Area2D" parent="." unique_id=1905145708]
+position = Vector2(1900, 660)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Exit" unique_id=1892547250]
+shape = SubResource("RectangleShape2D_exit")
+
+[node name="Items" type="Node2D" parent="." unique_id=2126199920]
+
+[node name="HealthPickup" parent="Items" instance=ExtResource("10_heart")]
+position = Vector2(1080, 660)
+
+[node name="HealthPickup2" parent="Items" instance=ExtResource("10_heart")]
+position = Vector2(1620, 640)

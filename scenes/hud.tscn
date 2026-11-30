@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://xf0iky1kjebk"]
+
+[ext_resource type="Texture2D" uid="uid://deamggo5t4jkg" path="res://Assets/images/UI/Heart_full.png" id="1_ahhtf"]
+[ext_resource type="Script" uid="uid://c3nxd2l2fqddp" path="res://Script/Hud.cs" id="1_oo0fn"]
+
+[node name="HUD" type="CanvasLayer" unique_id=1610751306]
+script = ExtResource("1_oo0fn")
+
+[node name="Hearts" type="HBoxContainer" parent="." unique_id=94331787]
+texture_filter = 1
+offset_right = 96.0
+offset_bottom = 16.0
+
+[node name="Heart1" type="TextureRect" parent="Hearts" unique_id=197530923]
+layout_mode = 2
+texture = ExtResource("1_ahhtf")
+
+[node name="Heart2" type="TextureRect" parent="Hearts" unique_id=1091218014]
+layout_mode = 2
+texture = ExtResource("1_ahhtf")
+
+[node name="Heart3" type="TextureRect" parent="Hearts" unique_id=1327867065]
+layout_mode = 2
+texture = ExtResource("1_ahhtf")
+
+[node name="Heart4" type="TextureRect" parent="Hearts" unique_id=673584049]
+layout_mode = 2
+texture = ExtResource("1_ahhtf")
+
+[node name="Heart5" type="TextureRect" parent="Hearts" unique_id=86132]
+layout_mode = 2
+texture = ExtResource("1_ahhtf")
+
+[node name="FadeOverlay" type="ColorRect" parent="." unique_id=1190271956]
+modulate = Color(1, 1, 1, 0)
+texture_filter = 1
+offset_left = -38.0
+offset_top = 85.0
+offset_right = 438.0
+offset_bottom = 197.0
+color = Color(0, 0, 0, 1)

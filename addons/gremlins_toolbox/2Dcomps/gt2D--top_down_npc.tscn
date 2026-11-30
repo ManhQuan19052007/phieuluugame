@@ -1,0 +1,71 @@
+[gd_scene load_steps=2 format=3 uid="uid://uox75ms75dmt"]
+
+[sub_resource type="GDScript" id="GDScript_6lo87"]
+script/source = "extends CharacterBody2D
+
+@export var idle_move : bool = false
+@export var idle_move_dir : int = 0 #0 random, 1 left, 2 right, 3 up, 4 down
+@export var speed : float = 300
+@export var full_speed : float = 500
+@export var target_node : Node2D = null
+@export var behavior : String = \"calm\" #the mood of the npc
+
+var state : String #the direction of the npc
+var target
+
+
+func _ready() -> void:
+	if idle_move and target_node == null:
+		_wander_loop()
+
+func _wander_loop():
+	while behavior == \"calm\":
+		match idle_move_dir:
+			0:
+				target = self.global_position + Vector2(randf_range(-2000, 2000), randf_range(-2000, 2000))
+			1:
+				target = self.global_position + Vector2(-2000, 0)
+			2:
+				target = self.global_position + Vector2(2000, 0)
+			3:
+				target = self.global_position + Vector2(0, -2000)
+			4:
+				target = self.global_position + Vector2(0, 2000)
+		await get_tree().create_timer(1,10).timeout
+
+
+func _process(delta: float) -> void:
+	var direction
+	match behavior:
+		\"calm\":
+			if target_node != null:
+				target = target_node.global_position
+			direction = (target - self.global_position).normalized()
+			velocity = direction * speed * delta
+		\"chase\":
+			direction = (target.global_position - self.global_position).normalized()
+			velocity = direction * full_speed * delta
+		\"flee\":
+			direction = (target.global_position - self.global_position).normalized()
+			velocity = (direction * Vector2(-1,-1)) * full_speed * delta
+	
+	move_and_slide()
+
+func start_calm():
+	behavior = \"calm\"
+	if idle_move:
+		_wander_loop()
+	else:
+		self.velocity = Vector2(0,0)
+
+func start_chase(prey):
+	behavior = \"chase\"
+	target = prey
+
+func start_flee(threat):
+	behavior = \"flee\"
+	target = threat
+"
+
+[node name="TopDownNpc" type="CharacterBody2D"]
+script = SubResource("GDScript_6lo87")

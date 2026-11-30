@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://bpwqshq7ewqel"]
+
+[sub_resource type="GDScript" id="GDScript_g6twa"]
+script/source = "extends CharacterBody2D
+
+#Simple top down character
+
+##The speed of the character
+@export var speed : float = 1000
+##Name of the action used for going left
+@export var left : String = \"left\"
+##Name of the action used for going right
+@export var right : String = \"right\"
+##Name of the action used for going up
+@export var up : String = \"up\"
+##Name of the action used for going down
+@export var down : String = \"down\"
+##If true, will send a signal every frame, updating on the direction of the character. Useful for binding animations
+@export var send_signals : bool = false
+
+var direction : String
+
+##Is emitted every frame. Passes as arg the current direction of the character
+signal inputted_direction(direction)
+
+
+
+func _process(delta: float) -> void:
+	var input_direction = Input.get_vector(left, right, up, down)
+	velocity = input_direction * speed * delta
+	
+	move_and_slide()
+	
+	if send_signals:
+		if Input.is_action_pressed(left) and Input.is_action_pressed(up):
+			direction = \"left-up\"
+		elif Input.is_action_pressed(up) and Input.is_action_pressed(right):
+			direction = \"up-right\"
+		elif Input.is_action_pressed(up):
+			direction = \"up\"
+		elif Input.is_action_pressed(right) and Input.is_action_pressed(down):
+			direction = \"right-down\"
+		elif Input.is_action_pressed(right):
+			direction = \"right\"
+		elif Input.is_action_pressed(down) and Input.is_action_pressed(left):
+			direction = \"down-left\"
+		elif Input.is_action_pressed(down):
+			direction = \"down\"
+		elif Input.is_action_pressed(left):
+			direction = \"left\"
+		
+		inputted_direction.emit(direction)
+"
+
+[node name="TopDownCharacter" type="CharacterBody2D" unique_id=1432724824]
+script = SubResource("GDScript_g6twa")

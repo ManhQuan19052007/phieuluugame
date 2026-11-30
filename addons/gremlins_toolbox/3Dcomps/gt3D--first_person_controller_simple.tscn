@@ -1,0 +1,143 @@
+[gd_scene format=3 uid="uid://derwx38ol3ci7"]
+
+[sub_resource type="GDScript" id="GDScript_5oqox"]
+script/source = "extends CharacterBody3D
+
+#Very Simple minimal first person controller that just does the job.
+
+@export var head : Node3D
+@export var camera : Camera3D
+##The base speed of the character
+@export var speed : float = 5
+##The sprint speed of the character
+@export var sprint_speed : float = 8
+##The jump force of the character
+@export var jump_force : float = 7
+##The mouse sensitivity
+@export var sensitivity : float = 0.005
+##If true, enables to move the character in the air
+@export var air_movement : bool = false
+##If true, the sprint key will not have to be held
+@export var toggleable_sprint : bool = false
+##Invert the camera control on the x axis
+@export var invert_cam : bool = false
+
+@export_group(\"Inputs\")
+##Name of the action for going left
+@export var left : String = \"left\"
+##Name of the action for going right
+@export var right : String = \"right\"
+##Name of the action for going forward
+@export var forward : String = \"forward\"
+##Name of the action for going backward
+@export var backward : String = \"backward\"
+##Name of the action for sprinting
+@export var sprint : String = \"sprint\"
+##Name of the action for jumping
+@export var jump : String = \"jump\"
+
+
+var is_sprinting : bool = false
+
+var can_move : bool = true
+var can_gaze : bool = true
+var ghost : bool = false
+
+
+
+func _ready():
+	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+
+func _input(_event: InputEvent) -> void:
+	if Input.is_action_just_pressed(sprint):
+		if toggleable_sprint:
+			is_sprinting = !is_sprinting
+		else:
+			is_sprinting = true
+	elif Input.is_action_just_released(sprint):
+		if !toggleable_sprint:
+			is_sprinting = false
+
+
+func _unhandled_input(event):
+	if event is InputEventMouseMotion and can_gaze:
+		head.rotate_y(-event.relative.x * sensitivity)
+		if invert_cam:
+			camera.rotate_x(event.relative.y * sensitivity)
+		else:
+			camera.rotate_x(-event.relative.y * sensitivity)
+		if camera.rotation.x < -1.6:
+			camera.rotation.x = -1.6
+		elif camera.rotation.x > 1.6:
+			camera.rotation.x = 1.6
+
+func _physics_process(delta: float) -> void:
+	#ghost mode
+	$CollisionShape3D.disabled = ghost
+	#add gravity
+	if not is_on_floor() and !ghost:
+		velocity += get_gravity() * delta
+	#handle jumping
+	if Input.is_action_just_pressed(jump):
+			if is_on_floor():
+				velocity.y = jump_force
+	#handle basic movement
+	var input_dir := Input.get_vector(left, right, forward, backward)
+	var direction = (head.transform.basis * transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
+	if is_on_floor():
+		if direction:
+			_set_speed(direction)
+		elif !direction:
+			velocity.x = move_toward(velocity.x, 0, speed)
+			velocity.z = move_toward(velocity.z, 0, speed)
+			is_sprinting = false
+	else:
+		if direction:
+			if air_movement:
+				_set_speed(direction)
+			else:
+				if is_on_floor():
+					_set_speed(direction)
+		else:
+			velocity.x = move_toward(velocity.x, 0, speed)
+			velocity.z = move_toward(velocity.z, 0, speed)
+			is_sprinting = false
+
+	move_and_slide()
+
+
+func _set_speed(dir):
+	if can_move:
+		var a : float
+		if is_sprinting:
+			a = sprint_speed
+		else:
+			a = speed
+		velocity.x = dir.x * a
+		velocity.z = dir.z * a
+"
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_5oqox"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_5oqox"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_luvdq"]
+albedo_color = Color(1, 0.007843138, 0.14509805, 1)
+
+[node name="FirstPersonControllerSimple" type="CharacterBody3D" unique_id=1766773310 node_paths=PackedStringArray("head", "camera")]
+script = SubResource("GDScript_5oqox")
+head = NodePath("Head")
+camera = NodePath("Head/Camera")
+
+[node name="Head" type="Node3D" parent="." unique_id=535413152]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52610177, 0)
+
+[node name="Camera" type="Camera3D" parent="Head" unique_id=1451282203]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.33078843)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1403069733]
+shape = SubResource("CapsuleShape3D_5oqox")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1353182877]
+mesh = SubResource("CapsuleMesh_5oqox")
+surface_material_override/0 = SubResource("StandardMaterial3D_luvdq")

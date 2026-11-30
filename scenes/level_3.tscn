@@ -1,0 +1,88 @@
+[gd_scene format=3 uid="uid://dq00lcsp04j11"]
+
+[ext_resource type="PackedScene" uid="uid://dphiq2ijyn7yx" path="res://scenes/levels/level_3.tscn" id="1_level3"]
+
+[node name="LevelRoot" unique_id=301152517 instance=ExtResource("1_level3")]
+
+[node name="BigLake" parent="Terrain" index="7"]
+position = Vector2(897.00006, 441.99997)
+
+[node name="StartPath" parent="Terrain" index="10"]
+position = Vector2(208.99997, 425.99997)
+rotation = 0.00071339513
+scale = Vector2(19.803768, 3.7237093)
+
+[node name="NorthCurvePath" parent="Terrain" index="11"]
+position = Vector2(527.00006, 427.99997)
+rotation = 0.0111251045
+scale = Vector2(20, 3.7670841)
+
+[node name="NorthRunPath" parent="Terrain" index="12"]
+position = Vector2(865.00006, 417.99994)
+rotation = -0.023654342
+
+[node name="BridgeNorth" parent="Terrain" index="13"]
+position = Vector2(1168, 412.87503)
+scale = Vector2(16, 3.8593764)
+
+[node name="EastDownPath" parent="Terrain" index="14"]
+position = Vector2(1440, 413.00006)
+rotation = -0.0052386858
+
+[node name="ExitPath" parent="Terrain" index="16"]
+position = Vector2(1736, 410)
+rotation = -0.019206524
+
+[node name="OakSouthA" parent="Decoration" index="4"]
+position = Vector2(149, 823)
+
+[node name="BushA" parent="Decoration" index="8"]
+position = Vector2(755, 801)
+
+[node name="BushB" parent="Decoration" index="9"]
+position = Vector2(1783, 615)
+
+[node name="RockA" parent="Decoration" index="10"]
+position = Vector2(866, 828)
+
+[node name="MushroomA" parent="Decoration" index="15"]
+position = Vector2(895.00006, 803)
+
+[node name="MushroomB" parent="Decoration" index="16"]
+position = Vector2(863.0001, 770)
+
+[node name="Sign" parent="Decoration" index="17"]
+offset_left = 45.0
+offset_top = 298.0
+offset_right = 113.0
+offset_bottom = 321.0
+
+[node name="CollisionShape2D" parent="Collision/BigLakeBody" index="0"]
+position = Vector2(-91, -67)
+
+[node name="CollisionShape2D" parent="Collision/OakSouthABody" index="0"]
+position = Vector2(1, 35)
+
+[node name="RockABody" parent="Collision" index="15"]
+position = Vector2(863, 834)
+
+[node name="CollisionShape2D" parent="Collision/RockABody" index="0"]
+position = Vector2(444, 227)
+
+[node name="Slime" parent="." index="4" unique_id=121283764]
+position = Vector2(714, 229)
+
+[node name="Slime3" parent="." index="6" unique_id=1574751190]
+position = Vector2(1298, 370)
+
+[node name="Slime4" parent="." index="7"]
+position = Vector2(505, 546)
+
+[node name="Slime5" parent="." index="8"]
+position = Vector2(1714, 361)
+
+[node name="Slime6" parent="." index="9"]
+position = Vector2(1523, 527)
+
+[node name="HealthPickup" parent="Items" parent_id_path=PackedInt32Array(2126199920) index="0"]
+position = Vector2(1479, 422)

@@ -1,0 +1,25 @@
+[gd_scene load_steps=2 format=3 uid="uid://bxg1wb3tf4mrb"]
+
+[sub_resource type="GDScript" id="GDScript_04xhi"]
+script/source = "@tool
+extends Line2D
+
+#Links to nodes together
+
+##The first linked node
+@export var linked1 : Node2D = null
+##The second linked node
+@export var linked2 : Node2D = null
+
+func _process(delta: float) -> void:
+	if linked1 != null and linked2 != null:
+		var line_global_position = global_position
+		
+		set_point_position(0, linked1.global_position - line_global_position)
+		set_point_position(1, linked2.global_position - line_global_position)
+"
+
+[node name="LinkTwoNodes" type="Line2D"]
+points = PackedVector2Array(0, 0, 0, 0)
+end_cap_mode = 2
+script = SubResource("GDScript_04xhi")

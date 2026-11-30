@@ -1,0 +1,97 @@
+[gd_scene load_steps=2 format=3 uid="uid://corca1wihnapj"]
+
+[sub_resource type="GDScript" id="GDScript_fs77i"]
+script/source = "@tool
+extends Area2D
+
+##The maximum amount of hp
+@export var max_hp : int = 1
+##The actual amount of hp (cannot go over the maximum number of hp)
+@export var hp : int = 1:
+	set(new):
+		if hp > max_hp:
+			hp = max_hp
+##The amount of time where the DamageableArea cannot receive damage after getting hurt. Set to 0 to disable
+@export var spam_preventer : float = 0.1 #interval between when it can get hurt
+##Settings to change the scale depending on the damage received
+@export_group(\"Scale Modification Settings\")
+##If true, the scale of the parent will be influenced by the damage received
+@export var mod_scale : bool = true
+##If set to 0, the scale will change instantaneously when damaged ; else, it will change over the course of this variable (in seconds)
+@export var ease_scale : float = 0.2
+##Settings used for debugging mysterious/unwanted behaviors from the DamageableArea
+@export_group(\"Debug Settings\")
+##If checks, will print debug infos to the console
+@export var print_debug : bool = false
+##Change this name if you need the DamageableArea area to have a custom name in the debug console
+@export var debug_name : String = \"damageable_component\"
+
+var can_be_damaged : bool = true
+
+##Is emitted when it receives damages. It passes as arg1 the damage received, and as arg2 the amount of hp left
+signal got_damaged(damage_received, hp_left)
+##Is emitted when the number of hp reaches 0
+signal died()
+
+
+func hurt(amount):
+	if can_be_damaged:
+		if spam_preventer > 0:
+			_temp_invulnerability()
+		self.hp -= amount
+		
+		if hp <= 0:
+			died.emit()
+			die()
+		else:
+			got_damaged.emit(amount, hp)
+			if mod_scale:
+				_update_scale()
+			
+			if print_debug:
+				print(debug_name, \" got damaged for \", str(amount), \" hp, and has now \", str(hp), \"/\", str(max_hp), \" hp\")
+
+
+func heal(amount):
+	self.hp += amount
+	
+	if hp > max_hp:
+		hp = max_hp
+	
+	if mod_scale:
+		_update_scale()
+	
+	if print_debug:
+		print(debug_name, \" healed for \", str(amount), \" hp, and has now \", str(hp), \"/\", str(max_hp), \" hp\")
+
+
+func _update_scale():
+	var a = hp/max_hp
+	if ease_scale == 0:
+		get_parent().scale = Vector2(a,a)
+	else:
+		create_tween().tween_property(get_parent(), \"scale\", Vector2(a,a), ease_scale)
+
+
+func die():
+	if print_debug:
+		print(debug_name, \" died.\")
+	get_parent().queue_free()
+
+
+func _temp_invulnerability():
+	if can_be_damaged:
+		if print_debug:
+			print(debug_name, \" is in temp invulnerabilty\")
+		
+		can_be_damaged = false
+		
+		await get_tree().create_timer(spam_preventer).timeout
+		can_be_damaged = true
+		
+		if print_debug:
+			print(debug_name, \" ends temp invulnerability\")
+"
+
+[node name="DamageableArea" type="Area2D" groups=["damageable"]]
+script = SubResource("GDScript_fs77i")

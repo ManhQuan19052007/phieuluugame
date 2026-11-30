@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://8tpvr0gngx4s"]
+
+[sub_resource type="GDScript" id="GDScript_wewpv"]
+script/source = "@tool
+extends Node2D
+
+##If true, will blink on spawn
+@export var autostart : bool = true
+##Sets the duration of the blinking animation (in seconds) ; if set to 0, it will never stop
+@export var duration : float = 1
+##Sets the frequency of the blinking animation. Smaller values will make it blink faster ; is actually the time in seconds between each visibility change
+@export var frequency : float = 0.05
+##Will run a preview of the animation in the editor
+@export var preview : bool = false:
+	set(new):
+		if preview:
+			preview = false
+			deactivate()
+		else:
+			preview = true
+			activate()
+
+var turned_on
+
+##Is emitted when the blinking animation stops
+signal blinking_over()
+
+func _ready() -> void:
+	if autostart:
+		activate()
+
+func activate():
+	if !turned_on:
+		turned_on = true
+		_loop()
+		if duration > 0:
+			await get_tree().create_timer(duration).timeout
+			deactivate()
+
+func deactivate():
+	get_parent().visible = true
+	turned_on = false
+	blinking_over.emit()
+	if preview:
+		preview = false
+
+func _loop():
+	while turned_on:
+		_switch_vis()
+		await get_tree().create_timer(frequency).timeout
+	deactivate()
+
+func _switch_vis():
+	if get_parent().visible:
+		get_parent().visible = false
+	else:
+		get_parent().visible = true
+"
+
+[node name="BlinkingAnim" type="Node2D" unique_id=212062812]
+script = SubResource("GDScript_wewpv")

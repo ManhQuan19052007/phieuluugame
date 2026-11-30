@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://7fkaguxt3xu5"]
+
+[sub_resource type="GDScript" id="GDScript_632tv"]
+script/source = "extends PathFollow2D
+
+##The progress ratio advanced each frame
+@export var speed : float = 0.02
+##If true, will autostart. Else, you will have to activate it via code with the activate() function. If you want to stop it, you can with the stop() function
+@export var autostart : bool = true
+
+var active : bool = false
+
+
+
+func _ready() -> void:
+	if autostart:
+		active = true
+
+func _process(delta: float) -> void:
+	if active:
+		progress_ratio += speed * delta
+
+
+func activate():
+	active = true
+
+func stop():
+	active = false
+"
+
+[node name="PathFollowWithSpeed" type="PathFollow2D" unique_id=330089593]
+script = SubResource("GDScript_632tv")

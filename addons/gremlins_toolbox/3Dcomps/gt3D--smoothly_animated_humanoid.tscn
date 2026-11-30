@@ -1,0 +1,615 @@
+[gd_scene format=3 uid="uid://bjx160hebtkti"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_rijjh"]
+animation = &"Consume Item"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_kxj7y"]
+animation = &"Consume"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_q80yf"]
+animation = &"Yes"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_4wgbj"]
+animation = &"Idle_No"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_2hqx6"]
+animation = &"Idle_Talking"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_utsm2"]
+animation = &"Dance"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_bf7ii"]
+animation = &"Idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_3ed1x"]
+animation = &"Interact"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_pgack"]
+animation = &"Jump"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_0j0v1"]
+animation = &"PickUp_Table"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_4n1jk"]
+animation = &"Sleeping"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_jk5ts"]
+animation = &"Run Anime"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_w6wyk"]
+animation = &"Sitting_Idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_eyaos"]
+animation = &"Dance"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_q4u00"]
+animation = &"Dance Body Roll"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_riv7v"]
+animation = &"Dance Charleston"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_umw85"]
+animation = &"Dance Reach Hip"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_7may1"]
+animation = &"Meditate"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_gvynk"]
+animation = &"TPose"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_2b1u8"]
+animation = &"TPose"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_8i03q"]
+animation = &"Walk"
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_86nan"]
+filter_enabled = true
+filters = ["Skinned Mesh 0/Skeleton3D:clavicle_l", "Skinned Mesh 0/Skeleton3D:clavicle_r", "Skinned Mesh 0/Skeleton3D:hand_l", "Skinned Mesh 0/Skeleton3D:hand_r", "Skinned Mesh 0/Skeleton3D:head", "Skinned Mesh 0/Skeleton3D:head_leaf", "Skinned Mesh 0/Skeleton3D:lowerarm_l", "Skinned Mesh 0/Skeleton3D:lowerarm_r", "Skinned Mesh 0/Skeleton3D:middle_01_l", "Skinned Mesh 0/Skeleton3D:middle_01_r", "Skinned Mesh 0/Skeleton3D:middle_02_l", "Skinned Mesh 0/Skeleton3D:middle_02_r", "Skinned Mesh 0/Skeleton3D:middle_03_l", "Skinned Mesh 0/Skeleton3D:middle_03_r", "Skinned Mesh 0/Skeleton3D:neck_01", "Skinned Mesh 0/Skeleton3D:spine_02", "Skinned Mesh 0/Skeleton3D:spine_03", "Skinned Mesh 0/Skeleton3D:thumb_01_l", "Skinned Mesh 0/Skeleton3D:thumb_01_r", "Skinned Mesh 0/Skeleton3D:thumb_02_l", "Skinned Mesh 0/Skeleton3D:thumb_02_r", "Skinned Mesh 0/Skeleton3D:thumb_03_l", "Skinned Mesh 0/Skeleton3D:thumb_03_r", "Skinned Mesh 0/Skeleton3D:upperarm_l", "Skinned Mesh 0/Skeleton3D:upperarm_r"]
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_qoy75"]
+filter_enabled = true
+filters = ["Skinned Mesh 0/Skeleton3D:clavicle_l", "Skinned Mesh 0/Skeleton3D:clavicle_r", "Skinned Mesh 0/Skeleton3D:hand_l", "Skinned Mesh 0/Skeleton3D:hand_r", "Skinned Mesh 0/Skeleton3D:head", "Skinned Mesh 0/Skeleton3D:head_leaf", "Skinned Mesh 0/Skeleton3D:lowerarm_l", "Skinned Mesh 0/Skeleton3D:lowerarm_r", "Skinned Mesh 0/Skeleton3D:middle_01_l", "Skinned Mesh 0/Skeleton3D:middle_01_r", "Skinned Mesh 0/Skeleton3D:middle_02_l", "Skinned Mesh 0/Skeleton3D:middle_02_r", "Skinned Mesh 0/Skeleton3D:middle_03_l", "Skinned Mesh 0/Skeleton3D:middle_03_r", "Skinned Mesh 0/Skeleton3D:neck_01", "Skinned Mesh 0/Skeleton3D:spine_02", "Skinned Mesh 0/Skeleton3D:spine_03", "Skinned Mesh 0/Skeleton3D:thumb_01_l", "Skinned Mesh 0/Skeleton3D:thumb_01_r", "Skinned Mesh 0/Skeleton3D:thumb_02_l", "Skinned Mesh 0/Skeleton3D:thumb_02_r", "Skinned Mesh 0/Skeleton3D:thumb_03_l", "Skinned Mesh 0/Skeleton3D:thumb_03_r", "Skinned Mesh 0/Skeleton3D:upperarm_l", "Skinned Mesh 0/Skeleton3D:upperarm_r"]
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_6ik48"]
+filter_enabled = true
+filters = ["Skinned Mesh 0/Skeleton3D:clavicle_l", "Skinned Mesh 0/Skeleton3D:clavicle_r", "Skinned Mesh 0/Skeleton3D:hand_l", "Skinned Mesh 0/Skeleton3D:hand_r", "Skinned Mesh 0/Skeleton3D:head", "Skinned Mesh 0/Skeleton3D:head_leaf", "Skinned Mesh 0/Skeleton3D:lowerarm_l", "Skinned Mesh 0/Skeleton3D:lowerarm_r", "Skinned Mesh 0/Skeleton3D:middle_01_l", "Skinned Mesh 0/Skeleton3D:middle_01_r", "Skinned Mesh 0/Skeleton3D:middle_02_l", "Skinned Mesh 0/Skeleton3D:middle_02_r", "Skinned Mesh 0/Skeleton3D:middle_03_l", "Skinned Mesh 0/Skeleton3D:middle_03_r", "Skinned Mesh 0/Skeleton3D:neck_01", "Skinned Mesh 0/Skeleton3D:spine_02", "Skinned Mesh 0/Skeleton3D:spine_03", "Skinned Mesh 0/Skeleton3D:thumb_01_l", "Skinned Mesh 0/Skeleton3D:thumb_01_r", "Skinned Mesh 0/Skeleton3D:thumb_02_l", "Skinned Mesh 0/Skeleton3D:thumb_02_r", "Skinned Mesh 0/Skeleton3D:thumb_03_l", "Skinned Mesh 0/Skeleton3D:thumb_03_r", "Skinned Mesh 0/Skeleton3D:upperarm_l", "Skinned Mesh 0/Skeleton3D:upperarm_r"]
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_fh5id"]
+filter_enabled = true
+filters = ["Skinned Mesh 0/Skeleton3D:clavicle_l", "Skinned Mesh 0/Skeleton3D:clavicle_r", "Skinned Mesh 0/Skeleton3D:hand_l", "Skinned Mesh 0/Skeleton3D:hand_r", "Skinned Mesh 0/Skeleton3D:head", "Skinned Mesh 0/Skeleton3D:head_leaf", "Skinned Mesh 0/Skeleton3D:lowerarm_l", "Skinned Mesh 0/Skeleton3D:lowerarm_r", "Skinned Mesh 0/Skeleton3D:middle_01_l", "Skinned Mesh 0/Skeleton3D:middle_01_r", "Skinned Mesh 0/Skeleton3D:middle_02_l", "Skinned Mesh 0/Skeleton3D:middle_02_r", "Skinned Mesh 0/Skeleton3D:middle_03_l", "Skinned Mesh 0/Skeleton3D:middle_03_r", "Skinned Mesh 0/Skeleton3D:neck_01", "Skinned Mesh 0/Skeleton3D:spine_02", "Skinned Mesh 0/Skeleton3D:spine_03", "Skinned Mesh 0/Skeleton3D:thumb_01_l", "Skinned Mesh 0/Skeleton3D:thumb_01_r", "Skinned Mesh 0/Skeleton3D:thumb_02_l", "Skinned Mesh 0/Skeleton3D:thumb_02_r", "Skinned Mesh 0/Skeleton3D:thumb_03_l", "Skinned Mesh 0/Skeleton3D:thumb_03_r", "Skinned Mesh 0/Skeleton3D:upperarm_l", "Skinned Mesh 0/Skeleton3D:upperarm_r"]
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_4x0i2"]
+filter_enabled = true
+filters = ["Skinned Mesh 0/Skeleton3D:clavicle_l", "Skinned Mesh 0/Skeleton3D:clavicle_r", "Skinned Mesh 0/Skeleton3D:hand_l", "Skinned Mesh 0/Skeleton3D:hand_r", "Skinned Mesh 0/Skeleton3D:head", "Skinned Mesh 0/Skeleton3D:head_leaf", "Skinned Mesh 0/Skeleton3D:lowerarm_l", "Skinned Mesh 0/Skeleton3D:lowerarm_r", "Skinned Mesh 0/Skeleton3D:middle_01_l", "Skinned Mesh 0/Skeleton3D:middle_01_r", "Skinned Mesh 0/Skeleton3D:middle_02_l", "Skinned Mesh 0/Skeleton3D:middle_02_r", "Skinned Mesh 0/Skeleton3D:middle_03_l", "Skinned Mesh 0/Skeleton3D:middle_03_r", "Skinned Mesh 0/Skeleton3D:neck_01", "Skinned Mesh 0/Skeleton3D:spine_02", "Skinned Mesh 0/Skeleton3D:spine_03", "Skinned Mesh 0/Skeleton3D:thumb_01_l", "Skinned Mesh 0/Skeleton3D:thumb_01_r", "Skinned Mesh 0/Skeleton3D:thumb_02_l", "Skinned Mesh 0/Skeleton3D:thumb_02_r", "Skinned Mesh 0/Skeleton3D:thumb_03_l", "Skinned Mesh 0/Skeleton3D:thumb_03_r", "Skinned Mesh 0/Skeleton3D:upperarm_l", "Skinned Mesh 0/Skeleton3D:upperarm_r"]
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_606hv"]
+filter_enabled = true
+filters = ["Skinned Mesh 0/Skeleton3D:clavicle_l", "Skinned Mesh 0/Skeleton3D:clavicle_r", "Skinned Mesh 0/Skeleton3D:hand_l", "Skinned Mesh 0/Skeleton3D:hand_r", "Skinned Mesh 0/Skeleton3D:head", "Skinned Mesh 0/Skeleton3D:head_leaf", "Skinned Mesh 0/Skeleton3D:lowerarm_l", "Skinned Mesh 0/Skeleton3D:lowerarm_r", "Skinned Mesh 0/Skeleton3D:middle_01_l", "Skinned Mesh 0/Skeleton3D:middle_01_r", "Skinned Mesh 0/Skeleton3D:middle_02_l", "Skinned Mesh 0/Skeleton3D:middle_02_r", "Skinned Mesh 0/Skeleton3D:middle_03_l", "Skinned Mesh 0/Skeleton3D:middle_03_r", "Skinned Mesh 0/Skeleton3D:neck_01", "Skinned Mesh 0/Skeleton3D:spine_02", "Skinned Mesh 0/Skeleton3D:spine_03", "Skinned Mesh 0/Skeleton3D:thumb_01_l", "Skinned Mesh 0/Skeleton3D:thumb_01_r", "Skinned Mesh 0/Skeleton3D:thumb_02_l", "Skinned Mesh 0/Skeleton3D:thumb_02_r", "Skinned Mesh 0/Skeleton3D:thumb_03_l", "Skinned Mesh 0/Skeleton3D:thumb_03_r", "Skinned Mesh 0/Skeleton3D:upperarm_l", "Skinned Mesh 0/Skeleton3D:upperarm_r"]
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_db6e1"]
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_y6671"]
+filter_enabled = true
+filters = ["Skinned Mesh 0/Skeleton3D:clavicle_l", "Skinned Mesh 0/Skeleton3D:clavicle_r", "Skinned Mesh 0/Skeleton3D:hand_l", "Skinned Mesh 0/Skeleton3D:hand_r", "Skinned Mesh 0/Skeleton3D:head", "Skinned Mesh 0/Skeleton3D:head_leaf", "Skinned Mesh 0/Skeleton3D:lowerarm_l", "Skinned Mesh 0/Skeleton3D:lowerarm_r", "Skinned Mesh 0/Skeleton3D:middle_01_l", "Skinned Mesh 0/Skeleton3D:middle_01_r", "Skinned Mesh 0/Skeleton3D:middle_02_l", "Skinned Mesh 0/Skeleton3D:middle_02_r", "Skinned Mesh 0/Skeleton3D:middle_03_l", "Skinned Mesh 0/Skeleton3D:middle_03_r", "Skinned Mesh 0/Skeleton3D:neck_01", "Skinned Mesh 0/Skeleton3D:spine_02", "Skinned Mesh 0/Skeleton3D:spine_03", "Skinned Mesh 0/Skeleton3D:thumb_01_l", "Skinned Mesh 0/Skeleton3D:thumb_01_r", "Skinned Mesh 0/Skeleton3D:thumb_02_l", "Skinned Mesh 0/Skeleton3D:thumb_02_r", "Skinned Mesh 0/Skeleton3D:thumb_03_l", "Skinned Mesh 0/Skeleton3D:thumb_03_r", "Skinned Mesh 0/Skeleton3D:upperarm_l", "Skinned Mesh 0/Skeleton3D:upperarm_r"]
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_wdqao"]
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_haj1j"]
+filter_enabled = true
+filters = ["Skinned Mesh 0/Skeleton3D:clavicle_l", "Skinned Mesh 0/Skeleton3D:clavicle_r", "Skinned Mesh 0/Skeleton3D:hand_l", "Skinned Mesh 0/Skeleton3D:hand_r", "Skinned Mesh 0/Skeleton3D:head", "Skinned Mesh 0/Skeleton3D:head_leaf", "Skinned Mesh 0/Skeleton3D:lowerarm_l", "Skinned Mesh 0/Skeleton3D:lowerarm_r", "Skinned Mesh 0/Skeleton3D:middle_01_l", "Skinned Mesh 0/Skeleton3D:middle_01_r", "Skinned Mesh 0/Skeleton3D:middle_02_l", "Skinned Mesh 0/Skeleton3D:middle_02_r", "Skinned Mesh 0/Skeleton3D:middle_03_l", "Skinned Mesh 0/Skeleton3D:middle_03_r", "Skinned Mesh 0/Skeleton3D:neck_01", "Skinned Mesh 0/Skeleton3D:spine_02", "Skinned Mesh 0/Skeleton3D:spine_03", "Skinned Mesh 0/Skeleton3D:thumb_01_l", "Skinned Mesh 0/Skeleton3D:thumb_01_r", "Skinned Mesh 0/Skeleton3D:thumb_02_l", "Skinned Mesh 0/Skeleton3D:thumb_02_r", "Skinned Mesh 0/Skeleton3D:thumb_03_l", "Skinned Mesh 0/Skeleton3D:thumb_03_r", "Skinned Mesh 0/Skeleton3D:upperarm_l", "Skinned Mesh 0/Skeleton3D:upperarm_r"]
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_ni4qv"]
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_25pcy"]
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_6svsb"]
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_p7eou"]
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_pnx0p"]
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_qoa58"]
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_jn0pu"]
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_u1eja"]
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_dya06"]
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_r8kib"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_2b1u8"]
+graph_offset = Vector2(-940, -87.322205)
+nodes/output/position = Vector2(1380, 540)
+"nodes/Anim TPose/node" = SubResource("AnimationNodeAnimation_2b1u8")
+"nodes/Anim TPose/position" = Vector2(-940, -140)
+"nodes/Anim Idle/node" = SubResource("AnimationNodeAnimation_bf7ii")
+"nodes/Anim Idle/position" = Vector2(-600, 120)
+"nodes/Anim Walk/node" = SubResource("AnimationNodeAnimation_8i03q")
+"nodes/Anim Walk/position" = Vector2(-440, 120)
+"nodes/Anim Run/node" = SubResource("AnimationNodeAnimation_jk5ts")
+"nodes/Anim Run/position" = Vector2(-280, 120)
+"nodes/Anim Sit/node" = SubResource("AnimationNodeAnimation_w6wyk")
+"nodes/Anim Sit/position" = Vector2(220, 120)
+"nodes/Anim Jump/node" = SubResource("AnimationNodeAnimation_pgack")
+"nodes/Anim Jump/position" = Vector2(-100, 120)
+"nodes/Anim Swim/node" = SubResource("AnimationNodeAnimation_gvynk")
+"nodes/Anim Swim/position" = Vector2(60, 120)
+"nodes/Anim Rest/node" = SubResource("AnimationNodeAnimation_4n1jk")
+"nodes/Anim Rest/position" = Vector2(400, 120)
+"nodes/Anim Slot 1/node" = SubResource("AnimationNodeAnimation_eyaos")
+"nodes/Anim Slot 1/position" = Vector2(560, 120)
+"nodes/Anim Slot 2/node" = SubResource("AnimationNodeAnimation_q4u00")
+"nodes/Anim Slot 2/position" = Vector2(740, 120)
+"nodes/Anim Slot 3/node" = SubResource("AnimationNodeAnimation_riv7v")
+"nodes/Anim Slot 3/position" = Vector2(960, 120)
+"nodes/Anim Slot 4/node" = SubResource("AnimationNodeAnimation_umw85")
+"nodes/Anim Slot 4/position" = Vector2(1200, 120)
+"nodes/Anim Slot 5/node" = SubResource("AnimationNodeAnimation_7may1")
+"nodes/Anim Slot 5/position" = Vector2(1420, 120)
+nodes/Idle/node = SubResource("AnimationNodeBlend2_db6e1")
+nodes/Idle/position = Vector2(-600, -160)
+nodes/Walk/node = SubResource("AnimationNodeBlend2_r8kib")
+nodes/Walk/position = Vector2(-440, -160)
+nodes/Run/node = SubResource("AnimationNodeBlend2_25pcy")
+nodes/Run/position = Vector2(-280, -160)
+nodes/Jump/node = SubResource("AnimationNodeBlend2_wdqao")
+nodes/Jump/position = Vector2(-100, -160)
+nodes/Swim/node = SubResource("AnimationNodeBlend2_dya06")
+nodes/Swim/position = Vector2(60, -160)
+nodes/Sit/node = SubResource("AnimationNodeBlend2_6svsb")
+nodes/Sit/position = Vector2(220, -160)
+nodes/Rest/node = SubResource("AnimationNodeBlend2_ni4qv")
+nodes/Rest/position = Vector2(400, -160)
+nodes/Slot1/node = SubResource("AnimationNodeBlend2_p7eou")
+nodes/Slot1/position = Vector2(560, -160)
+nodes/Slot2/node = SubResource("AnimationNodeBlend2_pnx0p")
+nodes/Slot2/position = Vector2(740, -160)
+nodes/Slot3/node = SubResource("AnimationNodeBlend2_qoa58")
+nodes/Slot3/position = Vector2(960, -160)
+nodes/Slot4/node = SubResource("AnimationNodeBlend2_jn0pu")
+nodes/Slot4/position = Vector2(1200, -160)
+nodes/Slot5/node = SubResource("AnimationNodeBlend2_u1eja")
+nodes/Slot5/position = Vector2(1420, -160)
+"nodes/Anim Interact/node" = SubResource("AnimationNodeAnimation_3ed1x")
+"nodes/Anim Interact/position" = Vector2(-300, 720)
+"nodes/Anim PickUp/node" = SubResource("AnimationNodeAnimation_0j0v1")
+"nodes/Anim PickUp/position" = Vector2(-120, 720)
+"nodes/Anim Consume/node" = SubResource("AnimationNodeAnimation_rijjh")
+"nodes/Anim Consume/position" = Vector2(40, 720)
+"nodes/Anim HandSlot1/node" = SubResource("AnimationNodeAnimation_kxj7y")
+"nodes/Anim HandSlot1/position" = Vector2(220, 720)
+"nodes/Anim HandSlot2/node" = SubResource("AnimationNodeAnimation_q80yf")
+"nodes/Anim HandSlot2/position" = Vector2(420, 720)
+"nodes/Anim HandSlot3/node" = SubResource("AnimationNodeAnimation_4wgbj")
+"nodes/Anim HandSlot3/position" = Vector2(620, 720)
+"nodes/Anim HandSlot4/node" = SubResource("AnimationNodeAnimation_2hqx6")
+"nodes/Anim HandSlot4/position" = Vector2(820, 720)
+"nodes/Anim HandSlot5/node" = SubResource("AnimationNodeAnimation_utsm2")
+"nodes/Anim HandSlot5/position" = Vector2(1020, 720)
+nodes/Interact/node = SubResource("AnimationNodeBlend2_y6671")
+nodes/Interact/position = Vector2(-300, 440)
+nodes/PickUp/node = SubResource("AnimationNodeBlend2_haj1j")
+nodes/PickUp/position = Vector2(-120, 440)
+nodes/Consume/node = SubResource("AnimationNodeBlend2_86nan")
+nodes/Consume/position = Vector2(40, 440)
+nodes/HandSlot1/node = SubResource("AnimationNodeBlend2_qoy75")
+nodes/HandSlot1/position = Vector2(220, 440)
+nodes/HandSlot2/node = SubResource("AnimationNodeBlend2_6ik48")
+nodes/HandSlot2/position = Vector2(420, 440)
+nodes/HandSlot3/node = SubResource("AnimationNodeBlend2_fh5id")
+nodes/HandSlot3/position = Vector2(620, 440)
+nodes/HandSlot4/node = SubResource("AnimationNodeBlend2_4x0i2")
+nodes/HandSlot4/position = Vector2(820, 440)
+nodes/HandSlot5/node = SubResource("AnimationNodeBlend2_606hv")
+nodes/HandSlot5/position = Vector2(1020, 440)
+node_connections = [&"output", 0, &"HandSlot5", &"Idle", 0, &"Anim TPose", &"Idle", 1, &"Anim Idle", &"Walk", 0, &"Idle", &"Walk", 1, &"Anim Walk", &"Run", 0, &"Walk", &"Run", 1, &"Anim Run", &"Jump", 0, &"Run", &"Jump", 1, &"Anim Jump", &"Swim", 0, &"Jump", &"Swim", 1, &"Anim Swim", &"Sit", 0, &"Swim", &"Sit", 1, &"Anim Sit", &"Rest", 0, &"Sit", &"Rest", 1, &"Anim Rest", &"Slot1", 0, &"Rest", &"Slot1", 1, &"Anim Slot 1", &"Slot2", 0, &"Slot1", &"Slot2", 1, &"Anim Slot 2", &"Slot3", 0, &"Slot2", &"Slot3", 1, &"Anim Slot 3", &"Slot4", 0, &"Slot3", &"Slot4", 1, &"Anim Slot 4", &"Slot5", 0, &"Slot4", &"Slot5", 1, &"Anim Slot 5", &"Interact", 0, &"Slot5", &"Interact", 1, &"Anim Interact", &"PickUp", 0, &"Interact", &"PickUp", 1, &"Anim PickUp", &"Consume", 0, &"PickUp", &"Consume", 1, &"Anim Consume", &"HandSlot1", 0, &"Consume", &"HandSlot1", 1, &"Anim HandSlot1", &"HandSlot2", 0, &"HandSlot1", &"HandSlot2", 1, &"Anim HandSlot2", &"HandSlot3", 0, &"HandSlot2", &"HandSlot3", 1, &"Anim HandSlot3", &"HandSlot4", 0, &"HandSlot3", &"HandSlot4", 1, &"Anim HandSlot4", &"HandSlot5", 0, &"HandSlot4", &"HandSlot5", 1, &"Anim HandSlot5"]
+
+[sub_resource type="GDScript" id="GDScript_2b1u8"]
+script/source = "extends AnimationTree
+
+enum {TPOSE, IDLE, WALK, RUN, JUMP, SWIM, SIT, REST, SLOT1, SLOT2, SLOT3, SLOT4, SLOT5, INTERACT, PICKUP, CONSUME, HSLOT1, HSLOT2, HSLOT3, HSLOT4, HSLOT5, NONE}
+var curAnim = TPOSE
+var curHAnim = NONE
+
+@export var blend_speed : int = 15
+
+@export var slot1_name = \"dance\"
+@export var slot2_name = \"dance bodyRoll\"
+@export var slot3_name = \"dance charleston\"
+@export var slot4_name = \"dance reach hip\"
+@export var slot5_name = \"meditate\"
+@export var hand_slot1_name = \"consume\"
+@export var hand_slot2_name = \"yes\"
+@export var hand_slot3_name = \"no\"
+@export var hand_slot4_name = \"talking\"
+@export var hand_slot5_name = \"cuty dance\"
+
+
+var idle_val : float = 0
+var walk_val : float = 0
+var run_val : float = 0
+var jump_val : float = 0
+var swim_val : float = 0
+var sit_val : float = 0
+var rest_val : float = 0
+var slot1_val : float = 0
+var slot2_val : float = 0
+var slot3_val : float = 0
+var slot4_val : float = 0
+var slot5_val : float = 0
+
+var hinteract_val : float = 0
+var hpickup_val : float = 0
+var hconsume_val : float = 0
+var hslot1_val : float = 0
+var hslot2_val : float = 0
+var hslot3_val : float = 0
+var hslot4_val : float = 0
+var hslot5_val : float = 0
+
+
+func _physics_process(delta: float) -> void:
+	handle_animation(delta)
+	update_tree()
+
+func set_anim(new_anim : String):
+	match new_anim:
+		\"none\":
+			curAnim = TPOSE
+		\"idle\":
+			curAnim = IDLE
+		\"walk\":
+			curAnim = WALK
+		\"run\":
+			curAnim = RUN
+		\"jump\":
+			curAnim = JUMP
+		\"swim\":
+			curAnim = SWIM
+		\"sit\":
+			curAnim = SIT
+		\"rest\":
+			curAnim = REST
+		slot1_name:
+			curAnim = SLOT1
+		slot2_name:
+			curAnim = SLOT2
+		slot3_name:
+			curAnim = SLOT3
+		slot4_name:
+			curAnim = SLOT4
+		slot5_name:
+			curAnim = SLOT5
+		_:
+			curAnim = TPOSE
+			print(\"anim name: [\" + new_anim + \"] is not recognized\")
+
+func set_hand_anim(new_anim : String):
+	match  new_anim:
+		\"none\":
+			curHAnim = NONE
+		\"interact\":
+			curHAnim = INTERACT
+		\"pickup\":
+			curHAnim = PICKUP
+		\"consume\":
+			curHAnim = CONSUME
+		hand_slot1_name:
+			curHAnim = HSLOT1
+		hand_slot2_name:
+			curHAnim = HSLOT2
+		hand_slot3_name:
+			curHAnim = HSLOT3
+		hand_slot4_name:
+			curHAnim = HSLOT4
+		hand_slot5_name:
+			curHAnim = HSLOT5
+		_:
+			curHAnim = NONE
+			print(\"hand anim name: [\" + new_anim + \"] is not recognized\")
+
+
+func handle_animation(delta):
+	match curAnim:
+		TPOSE:
+			idle_val = lerpf(idle_val, 0, blend_speed * delta)
+			walk_val = lerpf(walk_val, 0, blend_speed * delta)
+			run_val = lerpf(run_val, 0, blend_speed * delta)
+			jump_val = lerpf(jump_val, 0, blend_speed * delta)
+			swim_val = lerpf(swim_val, 0, blend_speed * delta)
+			sit_val = lerpf(sit_val, 0, blend_speed * delta)
+			rest_val = lerpf(rest_val, 0, blend_speed * delta)
+			slot1_val = lerpf(slot1_val, 0, blend_speed * delta)
+			slot2_val = lerpf(slot2_val, 0, blend_speed * delta)
+			slot3_val = lerpf(slot3_val, 0, blend_speed * delta)
+			slot4_val = lerpf(slot4_val, 0, blend_speed * delta)
+			slot5_val = lerpf(slot5_val, 0, blend_speed * delta)
+		IDLE:
+			idle_val = lerpf(idle_val, 1, blend_speed * delta)
+			walk_val = lerpf(walk_val, 0, blend_speed * delta)
+			run_val = lerpf(run_val, 0, blend_speed * delta)
+			jump_val = lerpf(jump_val, 0, blend_speed * delta)
+			swim_val = lerpf(swim_val, 0, blend_speed * delta)
+			sit_val = lerpf(sit_val, 0, blend_speed * delta)
+			rest_val = lerpf(rest_val, 0, blend_speed * delta)
+			slot1_val = lerpf(slot1_val, 0, blend_speed * delta)
+			slot2_val = lerpf(slot2_val, 0, blend_speed * delta)
+			slot3_val = lerpf(slot3_val, 0, blend_speed * delta)
+			slot4_val = lerpf(slot4_val, 0, blend_speed * delta)
+			slot5_val = lerpf(slot5_val, 0, blend_speed * delta)
+		WALK:
+			idle_val = lerpf(idle_val, 0, blend_speed * delta)
+			walk_val = lerpf(walk_val, 1, blend_speed * delta)
+			run_val = lerpf(run_val, 0, blend_speed * delta)
+			jump_val = lerpf(jump_val, 0, blend_speed * delta)
+			swim_val = lerpf(swim_val, 0, blend_speed * delta)
+			sit_val = lerpf(sit_val, 0, blend_speed * delta)
+			rest_val = lerpf(rest_val, 0, blend_speed * delta)
+			slot1_val = lerpf(slot1_val, 0, blend_speed * delta)
+			slot2_val = lerpf(slot2_val, 0, blend_speed * delta)
+			slot3_val = lerpf(slot3_val, 0, blend_speed * delta)
+			slot4_val = lerpf(slot4_val, 0, blend_speed * delta)
+			slot5_val = lerpf(slot5_val, 0, blend_speed * delta)
+		RUN:
+			idle_val = lerpf(idle_val, 0, blend_speed * delta)
+			walk_val = lerpf(walk_val, 0, blend_speed * delta)
+			run_val = lerpf(run_val, 1, blend_speed * delta)
+			jump_val = lerpf(jump_val, 0, blend_speed * delta)
+			swim_val = lerpf(swim_val, 0, blend_speed * delta)
+			sit_val = lerpf(sit_val, 0, blend_speed * delta)
+			rest_val = lerpf(rest_val, 0, blend_speed * delta)
+			slot1_val = lerpf(slot1_val, 0, blend_speed * delta)
+			slot2_val = lerpf(slot2_val, 0, blend_speed * delta)
+			slot3_val = lerpf(slot3_val, 0, blend_speed * delta)
+			slot4_val = lerpf(slot4_val, 0, blend_speed * delta)
+			slot5_val = lerpf(slot5_val, 0, blend_speed * delta)
+		JUMP:
+			idle_val = lerpf(idle_val, 0, blend_speed * delta)
+			walk_val = lerpf(walk_val, 0, blend_speed * delta)
+			run_val = lerpf(run_val, 0, blend_speed * delta)
+			jump_val = lerpf(jump_val, 1, blend_speed * delta)
+			swim_val = lerpf(swim_val, 0, blend_speed * delta)
+			sit_val = lerpf(sit_val, 0, blend_speed * delta)
+			rest_val = lerpf(rest_val, 0, blend_speed * delta)
+			slot1_val = lerpf(slot1_val, 0, blend_speed * delta)
+			slot2_val = lerpf(slot2_val, 0, blend_speed * delta)
+			slot3_val = lerpf(slot3_val, 0, blend_speed * delta)
+			slot4_val = lerpf(slot4_val, 0, blend_speed * delta)
+			slot5_val = lerpf(slot5_val, 0, blend_speed * delta)
+		SWIM:
+			idle_val = lerpf(idle_val, 0, blend_speed * delta)
+			walk_val = lerpf(walk_val, 0, blend_speed * delta)
+			run_val = lerpf(run_val, 0, blend_speed * delta)
+			jump_val = lerpf(jump_val, 0, blend_speed * delta)
+			swim_val = lerpf(swim_val, 1, blend_speed * delta)
+			sit_val = lerpf(sit_val, 0, blend_speed * delta)
+			rest_val = lerpf(rest_val, 0, blend_speed * delta)
+			slot1_val = lerpf(slot1_val, 0, blend_speed * delta)
+			slot2_val = lerpf(slot2_val, 0, blend_speed * delta)
+			slot3_val = lerpf(slot3_val, 0, blend_speed * delta)
+			slot4_val = lerpf(slot4_val, 0, blend_speed * delta)
+			slot5_val = lerpf(slot5_val, 0, blend_speed * delta)
+		SIT:
+			idle_val = lerpf(idle_val, 0, blend_speed * delta)
+			walk_val = lerpf(walk_val, 0, blend_speed * delta)
+			run_val = lerpf(run_val, 0, blend_speed * delta)
+			jump_val = lerpf(jump_val, 0, blend_speed * delta)
+			swim_val = lerpf(swim_val, 0, blend_speed * delta)
+			sit_val = lerpf(sit_val, 1, blend_speed * delta)
+			rest_val = lerpf(rest_val, 0, blend_speed * delta)
+			slot1_val = lerpf(slot1_val, 0, blend_speed * delta)
+			slot2_val = lerpf(slot2_val, 0, blend_speed * delta)
+			slot3_val = lerpf(slot3_val, 0, blend_speed * delta)
+			slot4_val = lerpf(slot4_val, 0, blend_speed * delta)
+			slot5_val = lerpf(slot5_val, 0, blend_speed * delta)
+		REST:
+			idle_val = lerpf(idle_val, 0, blend_speed * delta)
+			walk_val = lerpf(walk_val, 0, blend_speed * delta)
+			run_val = lerpf(run_val, 0, blend_speed * delta)
+			jump_val = lerpf(jump_val, 0, blend_speed * delta)
+			swim_val = lerpf(swim_val, 0, blend_speed * delta)
+			sit_val = lerpf(sit_val, 0, blend_speed * delta)
+			rest_val = lerpf(rest_val, 1, blend_speed * delta)
+			slot1_val = lerpf(slot1_val, 0, blend_speed * delta)
+			slot2_val = lerpf(slot2_val, 0, blend_speed * delta)
+			slot3_val = lerpf(slot3_val, 0, blend_speed * delta)
+			slot4_val = lerpf(slot4_val, 0, blend_speed * delta)
+			slot5_val = lerpf(slot5_val, 0, blend_speed * delta)
+		SLOT1:
+			idle_val = lerpf(idle_val, 0, blend_speed * delta)
+			walk_val = lerpf(walk_val, 0, blend_speed * delta)
+			run_val = lerpf(run_val, 0, blend_speed * delta)
+			jump_val = lerpf(jump_val, 0, blend_speed * delta)
+			swim_val = lerpf(swim_val, 0, blend_speed * delta)
+			sit_val = lerpf(sit_val, 0, blend_speed * delta)
+			rest_val = lerpf(rest_val, 0, blend_speed * delta)
+			slot1_val = lerpf(slot1_val, 1, blend_speed * delta)
+			slot2_val = lerpf(slot2_val, 0, blend_speed * delta)
+			slot3_val = lerpf(slot3_val, 0, blend_speed * delta)
+			slot4_val = lerpf(slot4_val, 0, blend_speed * delta)
+			slot5_val = lerpf(slot5_val, 0, blend_speed * delta)
+		SLOT2:
+			idle_val = lerpf(idle_val, 0, blend_speed * delta)
+			walk_val = lerpf(walk_val, 0, blend_speed * delta)
+			run_val = lerpf(run_val, 0, blend_speed * delta)
+			jump_val = lerpf(jump_val, 0, blend_speed * delta)
+			swim_val = lerpf(swim_val, 0, blend_speed * delta)
+			sit_val = lerpf(sit_val, 0, blend_speed * delta)
+			rest_val = lerpf(rest_val, 0, blend_speed * delta)
+			slot1_val = lerpf(slot1_val, 0, blend_speed * delta)
+			slot2_val = lerpf(slot2_val, 1, blend_speed * delta)
+			slot3_val = lerpf(slot3_val, 0, blend_speed * delta)
+			slot4_val = lerpf(slot4_val, 0, blend_speed * delta)
+			slot5_val = lerpf(slot5_val, 0, blend_speed * delta)
+		SLOT3:
+			idle_val = lerpf(idle_val, 0, blend_speed * delta)
+			walk_val = lerpf(walk_val, 0, blend_speed * delta)
+			run_val = lerpf(run_val, 0, blend_speed * delta)
+			jump_val = lerpf(jump_val, 0, blend_speed * delta)
+			swim_val = lerpf(swim_val, 0, blend_speed * delta)
+			sit_val = lerpf(sit_val, 0, blend_speed * delta)
+			rest_val = lerpf(rest_val, 0, blend_speed * delta)
+			slot1_val = lerpf(slot1_val, 0, blend_speed * delta)
+			slot2_val = lerpf(slot2_val, 0, blend_speed * delta)
+			slot3_val = lerpf(slot3_val, 1, blend_speed * delta)
+			slot4_val = lerpf(slot4_val, 0, blend_speed * delta)
+			slot5_val = lerpf(slot5_val, 0, blend_speed * delta)
+		SLOT4:
+			idle_val = lerpf(idle_val, 0, blend_speed * delta)
+			walk_val = lerpf(walk_val, 0, blend_speed * delta)
+			run_val = lerpf(run_val, 0, blend_speed * delta)
+			jump_val = lerpf(jump_val, 0, blend_speed * delta)
+			swim_val = lerpf(swim_val, 0, blend_speed * delta)
+			sit_val = lerpf(sit_val, 0, blend_speed * delta)
+			rest_val = lerpf(rest_val, 0, blend_speed * delta)
+			slot1_val = lerpf(slot1_val, 0, blend_speed * delta)
+			slot2_val = lerpf(slot2_val, 0, blend_speed * delta)
+			slot3_val = lerpf(slot3_val, 0, blend_speed * delta)
+			slot4_val = lerpf(slot4_val, 1, blend_speed * delta)
+			slot5_val = lerpf(slot5_val, 0, blend_speed * delta)
+		SLOT5:
+			idle_val = lerpf(idle_val, 0, blend_speed * delta)
+			walk_val = lerpf(walk_val, 0, blend_speed * delta)
+			run_val = lerpf(run_val, 0, blend_speed * delta)
+			jump_val = lerpf(jump_val, 0, blend_speed * delta)
+			swim_val = lerpf(swim_val, 0, blend_speed * delta)
+			sit_val = lerpf(sit_val, 0, blend_speed * delta)
+			rest_val = lerpf(rest_val, 0, blend_speed * delta)
+			slot1_val = lerpf(slot1_val, 0, blend_speed * delta)
+			slot2_val = lerpf(slot2_val, 0, blend_speed * delta)
+			slot3_val = lerpf(slot3_val, 0, blend_speed * delta)
+			slot4_val = lerpf(slot4_val, 0, blend_speed * delta)
+			slot5_val = lerpf(slot5_val, 1, blend_speed * delta)
+	
+	match curHAnim:
+		NONE:
+			hinteract_val = lerpf(hinteract_val, 0, blend_speed * delta)
+			hpickup_val = lerpf(hpickup_val, 0, blend_speed * delta)
+			hconsume_val = lerpf(hconsume_val, 0, blend_speed * delta)
+			hslot1_val = lerpf(hslot1_val, 0, blend_speed * delta)
+			hslot2_val = lerpf(hslot2_val, 0, blend_speed * delta)
+			hslot3_val = lerpf(hslot3_val, 0, blend_speed * delta)
+			hslot4_val = lerpf(hslot4_val, 0, blend_speed * delta)
+			hslot5_val = lerpf(hslot5_val, 0, blend_speed * delta)
+		INTERACT:
+			hinteract_val = lerpf(hinteract_val, 1, blend_speed * delta)
+			hpickup_val = lerpf(hpickup_val, 0, blend_speed * delta)
+			hconsume_val = lerpf(hconsume_val, 0, blend_speed * delta)
+			hslot1_val = lerpf(hslot1_val, 0, blend_speed * delta)
+			hslot2_val = lerpf(hslot2_val, 0, blend_speed * delta)
+			hslot3_val = lerpf(hslot3_val, 0, blend_speed * delta)
+			hslot4_val = lerpf(hslot4_val, 0, blend_speed * delta)
+			hslot5_val = lerpf(hslot5_val, 0, blend_speed * delta)
+		PICKUP:
+			hinteract_val = lerpf(hinteract_val, 0, blend_speed * delta)
+			hpickup_val = lerpf(hpickup_val, 1, blend_speed * delta)
+			hconsume_val = lerpf(hconsume_val, 0, blend_speed * delta)
+			hslot1_val = lerpf(hslot1_val, 0, blend_speed * delta)
+			hslot2_val = lerpf(hslot2_val, 0, blend_speed * delta)
+			hslot3_val = lerpf(hslot3_val, 0, blend_speed * delta)
+			hslot4_val = lerpf(hslot4_val, 0, blend_speed * delta)
+			hslot5_val = lerpf(hslot5_val, 0, blend_speed * delta)
+		CONSUME:
+			hinteract_val = lerpf(hinteract_val, 0, blend_speed * delta)
+			hpickup_val = lerpf(hpickup_val, 0, blend_speed * delta)
+			hconsume_val = lerpf(hconsume_val, 1, blend_speed * delta)
+			hslot1_val = lerpf(hslot1_val, 0, blend_speed * delta)
+			hslot2_val = lerpf(hslot2_val, 0, blend_speed * delta)
+			hslot3_val = lerpf(hslot3_val, 0, blend_speed * delta)
+			hslot4_val = lerpf(hslot4_val, 0, blend_speed * delta)
+			hslot5_val = lerpf(hslot5_val, 0, blend_speed * delta)
+		HSLOT1:
+			hinteract_val = lerpf(hinteract_val, 0, blend_speed * delta)
+			hpickup_val = lerpf(hpickup_val, 0, blend_speed * delta)
+			hconsume_val = lerpf(hconsume_val, 0, blend_speed * delta)
+			hslot1_val = lerpf(hslot1_val, 1, blend_speed * delta)
+			hslot2_val = lerpf(hslot2_val, 0, blend_speed * delta)
+			hslot3_val = lerpf(hslot3_val, 0, blend_speed * delta)
+			hslot4_val = lerpf(hslot4_val, 0, blend_speed * delta)
+			hslot5_val = lerpf(hslot5_val, 0, blend_speed * delta)
+		HSLOT2:
+			hinteract_val = lerpf(hinteract_val, 0, blend_speed * delta)
+			hpickup_val = lerpf(hpickup_val, 0, blend_speed * delta)
+			hconsume_val = lerpf(hconsume_val, 0, blend_speed * delta)
+			hslot1_val = lerpf(hslot1_val, 0, blend_speed * delta)
+			hslot2_val = lerpf(hslot2_val, 1, blend_speed * delta)
+			hslot3_val = lerpf(hslot3_val, 0, blend_speed * delta)
+			hslot4_val = lerpf(hslot4_val, 0, blend_speed * delta)
+			hslot5_val = lerpf(hslot5_val, 0, blend_speed * delta)
+		HSLOT3:
+			hinteract_val = lerpf(hinteract_val, 0, blend_speed * delta)
+			hpickup_val = lerpf(hpickup_val, 0, blend_speed * delta)
+			hconsume_val = lerpf(hconsume_val, 0, blend_speed * delta)
+			hslot1_val = lerpf(hslot1_val, 0, blend_speed * delta)
+			hslot2_val = lerpf(hslot2_val, 0, blend_speed * delta)
+			hslot3_val = lerpf(hslot3_val, 1, blend_speed * delta)
+			hslot4_val = lerpf(hslot4_val, 0, blend_speed * delta)
+			hslot5_val = lerpf(hslot5_val, 0, blend_speed * delta)
+		HSLOT4:
+			hinteract_val = lerpf(hinteract_val, 0, blend_speed * delta)
+			hpickup_val = lerpf(hpickup_val, 0, blend_speed * delta)
+			hconsume_val = lerpf(hconsume_val, 0, blend_speed * delta)
+			hslot1_val = lerpf(hslot1_val, 0, blend_speed * delta)
+			hslot2_val = lerpf(hslot2_val, 0, blend_speed * delta)
+			hslot3_val = lerpf(hslot3_val, 0, blend_speed * delta)
+			hslot4_val = lerpf(hslot4_val, 1, blend_speed * delta)
+			hslot5_val = lerpf(hslot5_val, 0, blend_speed * delta)
+		HSLOT5:
+			hinteract_val = lerpf(hinteract_val, 0, blend_speed * delta)
+			hpickup_val = lerpf(hpickup_val, 0, blend_speed * delta)
+			hconsume_val = lerpf(hconsume_val, 0, blend_speed * delta)
+			hslot1_val = lerpf(hslot1_val, 0, blend_speed * delta)
+			hslot2_val = lerpf(hslot2_val, 0, blend_speed * delta)
+			hslot3_val = lerpf(hslot3_val, 0, blend_speed * delta)
+			hslot4_val = lerpf(hslot4_val, 0, blend_speed * delta)
+			hslot5_val = lerpf(hslot5_val, 1, blend_speed * delta)
+
+func update_tree():
+	self[\"parameters/Idle/blend_amount\"] = idle_val
+	self[\"parameters/Walk/blend_amount\"] = walk_val
+	self[\"parameters/Run/blend_amount\"] = run_val
+	self[\"parameters/Jump/blend_amount\"] = jump_val
+	self[\"parameters/Swim/blend_amount\"] = swim_val
+	self[\"parameters/Sit/blend_amount\"] = sit_val
+	self[\"parameters/Rest/blend_amount\"] = rest_val
+	self[\"parameters/Slot1/blend_amount\"] = slot1_val
+	self[\"parameters/Slot2/blend_amount\"] = slot2_val
+	self[\"parameters/Slot3/blend_amount\"] = slot3_val
+	self[\"parameters/Slot4/blend_amount\"] = slot4_val
+	self[\"parameters/Slot5/blend_amount\"] = slot5_val
+	
+	self[\"parameters/Interact/blend_amount\"] = hinteract_val
+	self[\"parameters/PickUp/blend_amount\"] = hpickup_val
+	self[\"parameters/Consume/blend_amount\"] = hconsume_val
+	self[\"parameters/HandSlot1/blend_amount\"] = hslot1_val
+	self[\"parameters/HandSlot2/blend_amount\"] = hslot2_val
+	self[\"parameters/HandSlot3/blend_amount\"] = hslot3_val
+	self[\"parameters/HandSlot4/blend_amount\"] = hslot4_val
+	self[\"parameters/HandSlot5/blend_amount\"] = hslot5_val
+"
+
+[node name="SmoothlyAnimatedHumanoid" type="AnimationTree" unique_id=1694408630]
+tree_root = SubResource("AnimationNodeBlendTree_2b1u8")
+parameters/Idle/blend_amount = 0.0
+parameters/Walk/blend_amount = 0.0
+parameters/Run/blend_amount = 0.0
+parameters/Jump/blend_amount = 0.0
+parameters/Swim/blend_amount = 0.0
+parameters/Sit/blend_amount = 0.0
+parameters/Rest/blend_amount = 0.0
+parameters/Slot1/blend_amount = 0.0
+parameters/Slot2/blend_amount = 0.0
+parameters/Slot3/blend_amount = 0.0
+parameters/Slot4/blend_amount = 0.0
+parameters/Slot5/blend_amount = 0.0
+parameters/Interact/blend_amount = 0.0
+parameters/PickUp/blend_amount = 0.0
+parameters/Consume/blend_amount = 0.0
+parameters/HandSlot1/blend_amount = 0.0
+parameters/HandSlot2/blend_amount = 0.0
+parameters/HandSlot3/blend_amount = 0.0
+parameters/HandSlot4/blend_amount = 0.0
+parameters/HandSlot5/blend_amount = 0.0
+script = SubResource("GDScript_2b1u8")

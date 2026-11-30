@@ -1,0 +1,96 @@
+[gd_scene format=3 uid="uid://cl3hvn77457ui"]
+
+[sub_resource type="GDScript" id="GDScript_od6ko"]
+script/source = "@tool
+extends Node3D
+
+@export var position_a_loc : Node3D:
+	set(value):
+		position_a_loc = value
+		set_position_data(1)
+@export var position_b_loc : Node3D:
+	set(value):
+		position_b_loc = value
+		set_position_data(2)
+@export var refresh_pos : bool = false:
+	set(value):
+		set_position_data(0)
+		refresh_pos != refresh_pos
+
+@export var anim_time : float = 1.5
+@export var loop : bool = true
+@export var on_start : bool = true
+@export var test : bool = false:
+	set(value):
+		test = value
+		if test:
+			start()
+		else:
+			stop()
+			reset_pos()
+
+var a_pos : Vector3
+var b_pos : Vector3
+
+signal arrived_to_a
+signal arrived_to_b
+
+
+func set_position_data(x : int):
+	match x:
+		0:
+			a_pos = position_a_loc.global_position
+			b_pos = position_b_loc.global_position
+		1:
+			a_pos = position_a_loc.global_position
+		2:
+			b_pos = position_b_loc.global_position
+
+
+
+func reset_pos():
+	get_parent().global_position = a_pos
+
+
+func _ready() -> void:
+	set_position_data(0)
+	if on_start:
+		start()
+
+func start():
+	reset_pos()
+	if get_parent().global_position == a_pos:
+		to_b()
+	elif get_parent().global_position == b_pos:
+		to_a()
+
+func stop():
+	loop = false
+
+func to_a():
+	var tween = create_tween()
+	tween.tween_property(get_parent(), \"global_position\", a_pos, anim_time)
+	await tween.finished
+	arrived_to_a.emit()
+
+func to_b():
+	var tween = create_tween()
+	tween.tween_property(get_parent(), \"global_position\", b_pos, anim_time)
+	await tween.finished
+	arrived_to_b.emit()
+
+
+func _on_arrived_to_a() -> void:
+	if loop:
+		to_b()
+
+func _on_arrived_to_b() -> void:
+	if loop:
+		to_a()
+"
+
+[node name="PositionSwitcher" type="Node3D" unique_id=147479714]
+script = SubResource("GDScript_od6ko")
+
+[connection signal="arrived_to_a" from="." to="." method="_on_arrived_to_a"]
+[connection signal="arrived_to_b" from="." to="." method="_on_arrived_to_b"]

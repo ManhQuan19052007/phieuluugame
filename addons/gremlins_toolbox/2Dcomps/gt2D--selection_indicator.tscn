@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://ccnv0dghsm4et"]
+
+[sub_resource type="GDScript" id="GDScript_uuiaq"]
+script/source = "@tool
+extends Node2D
+
+##Get a preview of the effect
+@export var preview : bool = false:
+	set(new):
+		preview = !preview
+		if preview:
+			activate()
+		else:
+			deactivate()
+##The size after selection. Make it smaller than 1 to make the node shrink when to to activate
+@export var max_size : float = 1.3
+##The speed of the animation
+@export var speed : float = 0.3
+
+#A lightweight version of the stylish button, essentially an easy way to change the shape
+
+func activate():
+	var tween = create_tween()
+	tween.tween_property(get_parent(), \"scale\", Vector2(max_size, max_size), speed)
+	
+
+func deactivate():
+	var tween = create_tween()
+	tween.tween_property(get_parent(), \"scale\", Vector2(1,1), speed)
+"
+
+[node name="SelectionIndicator" type="Node2D" unique_id=590284150]
+script = SubResource("GDScript_uuiaq")

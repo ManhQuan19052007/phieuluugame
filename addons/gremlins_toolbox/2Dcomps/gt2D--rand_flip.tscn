@@ -1,0 +1,16 @@
+[gd_scene load_steps=2 format=3 uid="uid://bk3ocg71867tl"]
+
+[sub_resource type="GDScript" id="GDScript_rn7sl"]
+script/source = "extends Node2D
+
+#randomly makes a node2d flipped or not
+
+func _ready() -> void:
+	if randi_range(0,1) == 0:
+		get_parent().scale.x *= 1
+	else:
+		get_parent().scale.x *= -1
+"
+
+[node name="RandomFlip" type="Node2D"]
+script = SubResource("GDScript_rn7sl")

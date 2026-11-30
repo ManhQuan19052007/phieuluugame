@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://bynvoah4suxk3"]
+
+[sub_resource type="GDScript" id="GDScript_idifr"]
+script/source = "extends Node3D
+
+
+##If true, the handled cam will be the active camera on start
+@export var current : bool = true
+##If one is selected, the camera will be placed there on start
+@export var starting_cam : Camera3D = null
+##The name, as string, of the camera. This way you can set name to the cameras, if wanted. The targeted camera will get the name only if the indexes match
+@export var camera_names : Array[String]
+##The camera itself
+@export var cameras : Array[Camera3D]
+@export var anim_time : float = 1.0
+
+@onready var cam = $HandledCam
+
+
+func _ready() -> void:
+	if current:
+		cam.current = true
+	if starting_cam != null:
+		cam.global_position = starting_cam.global_position
+		cam.global_rotation = starting_cam.global_rotation
+		cam.fov = starting_cam.fov
+
+func goto(camname : String):
+	if camera_names.has(camname):
+		var index : int = camera_names.find(camname)
+		var target_cam : Camera3D = cameras[index]
+		
+		var tween = create_tween().set_parallel()
+		tween.tween_property(cam, \"global_position\", target_cam.global_position, anim_time)
+		tween.tween_property(cam, \"global_rotation\", target_cam.global_rotation, anim_time)
+		tween.tween_property(cam, \"fov\", target_cam.fov, anim_time)
+	else:
+		print(\"camera name not recognized:  [\"+ camname + \"]\")
+"
+
+[node name="JumpingCamHandler" type="Node3D" unique_id=362585437]
+script = SubResource("GDScript_idifr")
+
+[node name="HandledCam" type="Camera3D" parent="." unique_id=1588785716]

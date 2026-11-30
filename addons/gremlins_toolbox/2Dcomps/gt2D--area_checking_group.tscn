@@ -1,0 +1,66 @@
+[gd_scene load_steps=2 format=3 uid="uid://cl6hxm5ule0b3"]
+
+[sub_resource type="GDScript" id="GDScript_sh6et"]
+script/source = "extends Area2D
+
+#checks if entered by a node corresponding to the corresponding group
+
+
+##The group that the target nodes are part of
+@export var target_group : String
+##Checks areas ? Bodies ? Both ???
+@export_group(\"What does it check ?\")
+##Will check the group of entering Area2D nodes
+@export var checks_areas : bool = true
+##Will check the group of the entering PhysicsBody2D nodes (RigidBody2D, StaticBody2D, CharacterBody2D)
+@export var checks_bodies : bool = true
+@export_group(\"Debug settings\")
+##If checks, will print debug infos to the console
+@export var print_debug : bool = false
+##Change this name if you need the AreaCheckingGroup to have a custom name in the debug console
+@export var debug_name : String = \"area_checking_group\"
+
+##Emitted when a target node enters the AreaCheckingGroup
+signal entered()
+##Emitted when a target node leaves the AreaCheckingGroup
+signal exited()
+
+
+
+func _on_area_entered(area: Area2D) -> void:
+	if checks_areas:
+		if area.is_in_group(target_group):
+			entered.emit()
+			if print_debug:
+				print(\"area from group \", target_group, \" entered \", debug_name)
+#
+func _on_area_exited(area: Area2D) -> void:
+	if checks_areas:
+		if area.is_in_group(target_group):
+			exited.emit()
+			if print_debug:
+				print(\"area from group \", target_group, \" exited \", debug_name)
+
+
+func _on_body_entered(body: Node2D) -> void:
+	if checks_bodies:
+		if body.is_in_group(target_group):
+			entered.emit()
+			if print_debug:
+				print(\"body from group \", target_group, \" entered \", debug_name)
+
+func _on_body_exited(body: Node2D) -> void:
+	if checks_bodies:
+		if body.is_in_group(target_group):
+			exited.emit()
+			if print_debug:
+				print(\"body from group \", target_group, \" exited \", debug_name)
+"
+
+[node name="AreaChekingGroup" type="Area2D" groups=["pickable"]]
+script = SubResource("GDScript_sh6et")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="area_exited" from="." to="." method="_on_area_exited"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

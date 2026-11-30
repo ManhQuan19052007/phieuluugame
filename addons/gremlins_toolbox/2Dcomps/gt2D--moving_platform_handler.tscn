@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://dto7p21abfjhw"]
+
+[sub_resource type="GDScript" id="GDScript_2kbs3"]
+script/source = "extends Area2D
+#Please make this node the child of a CharacterBody2D
+
+@export var platform_group : String = \"platform\"
+
+var original_parent : Node
+
+
+func _ready() -> void:
+	original_parent = get_parent().get_parent()
+
+func _on_body_entered(body: Node2D) -> void:
+	if body.is_in_group(platform_group):
+		get_parent().reparent(body)
+
+
+func _on_body_exited(body: Node2D) -> void:
+	if body.is_in_group(platform_group):
+		get_parent().reparent(original_parent)
+"
+
+[node name="MovingPlatformHandler" type="Area2D" unique_id=938814563]
+script = SubResource("GDScript_2kbs3")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

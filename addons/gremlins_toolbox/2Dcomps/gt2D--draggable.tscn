@@ -1,0 +1,116 @@
+[gd_scene load_steps=2 format=3 uid="uid://cxc0kesfsncd0"]
+
+[sub_resource type="GDScript" id="GDScript_xljvv"]
+script/source = "extends Area2D
+
+# Makes an object draggable
+
+##If true, will react to mouse inputs and gestures
+@export var react_to_mouse : bool = true
+##If you want the object to be draggable by something else than the mouse, you can do so by specifying the group of the area that should make office of \"mouse\" of or thing that drags the node around ; keeping this value empty will disable this option
+@export var react_to_area : String
+##The name of the action that will enable/disable the dragging
+@export var inputt : String = \"lclick\"
+##If true, you will have to keep pressing the action to drag the node. If false, you will make the dragging toggle when the button is pressed
+@export var to_hold : bool = true
+##If true, makes the dragged node centered on the mouse cursor. Will be enabled when using an Area2D to use this node
+@export var centered : bool = false
+##If true, will put the parent node back at its origin point when not dragged
+@export var come_back : bool = false
+##The amount of time it will take the parent node to come back to its original position, if come_back is set to true
+@export var come_back_speed : float = 0.5
+@export_group(\"Debug Settings\")
+##If checks, will print debug infos to the console
+@export var print_debug : bool = false
+##Change this name if you need the Daraggable component to have a custom name in the debug console
+@export var debug_name : String = \"draggable_component\"
+
+
+var selected : bool = false
+var dragged : bool = false
+var mouse_emulator
+var mouse_offset : Vector2
+var base_pos : Vector2
+
+##Emitted when the component changes state ; the arg1 passes whether it's selected, the arg2 passes whether it's being dragged around
+signal update(selected, dragged)
+
+
+func _process(delta: float) -> void:
+	var a : Vector2
+	
+	if react_to_mouse:
+		if centered:
+			a = get_global_mouse_position()
+		else:
+			a = get_global_mouse_position() - mouse_offset
+	elif react_to_area:
+		a = mouse_emulator.global_position
+	if dragged:
+		get_parent().global_position = a
+
+
+func _input(event: InputEvent) -> void:
+	if to_hold:
+		if Input.is_action_just_pressed(inputt) and selected:
+			mouse_offset = get_local_mouse_position()
+			dragged = true
+			update.emit()
+			if come_back:
+				base_pos = get_parent().global_position
+		elif Input.is_action_just_released(inputt) and dragged:
+			dragged = false
+			update.emit()
+			if come_back:
+				_come_back()
+	else:
+		if Input.is_action_just_pressed(inputt):
+			if selected and !dragged:
+				mouse_offset = get_local_mouse_position()
+				dragged = true
+				update.emit()
+				if come_back:
+					base_pos = get_parent().global_position
+			elif dragged:
+				dragged = false
+				update.emit()
+				if come_back:
+					_come_back()
+
+func _come_back():
+	var tween = create_tween()
+	tween.tween_property(get_parent(), \"global_position\", base_pos, come_back_speed)
+
+func _on_area_entered(area: Area2D) -> void:
+	if react_to_area != null:
+		if area.is_in_group(react_to_area):
+			mouse_emulator = area
+			selected = true
+			update.emit()
+
+func _on_area_exited(area: Area2D) -> void:
+	if react_to_area != null:
+		if area.is_in_group(react_to_area):
+			mouse_emulator = null
+			selected = false
+			update.emit()
+
+
+func _on_mouse_entered() -> void:
+	if react_to_mouse:
+		selected = true
+		update.emit()
+
+func _on_mouse_exited() -> void:
+	if react_to_mouse:
+		selected = false
+		update.emit()
+"
+
+[node name="Draggable" type="Area2D"]
+script = SubResource("GDScript_xljvv")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="area_exited" from="." to="." method="_on_area_exited"]
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

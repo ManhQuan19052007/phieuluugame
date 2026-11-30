@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://b6xo2s8vov551"]
+
+[sub_resource type="GDScript" id="GDScript_c2tj0"]
+script/source = "extends Marker2D
+
+##The scene to spawn
+@export var scene_to_spawn : PackedScene
+##If true, will reparent the child to the scenes root. If both let_go_of_child and make_sibling are true, let_o_of_child will have priority
+@export var let_go_of_child : bool = false
+##If true, will reparent the child so it becomes a sibling of the parent node. If both let_go_of_child and make_sibling are true, let_o_of_child will have priority
+@export var make_sibling : bool = false
+##If true, the spawning will be triggered on start
+@export var spawn_on_start : bool = false
+##If true, the spawning will take place in loops
+@export var spawn_in_loop : bool = false
+##Sets the delay between each spawn
+@export var spawn_loop_delay : float = 1
+##Adds a random variation to the spawn_loop_delay, between these two values (in seconds)
+@export var delay_variations : Vector2 = Vector2(0, 0)
+@export_group(\"Debug Settings\")
+##If checks, will print debug infos to the console
+@export var print_debug : bool = false
+##Change this name if you need the ImageBasedDialogue to have a custom name in the debug console
+@export var debug_name : String = \"spawn_component\"
+
+##Is emitted when the node is spawned. Passes the child node as arg
+signal spawned(child)
+
+func _ready() -> void:
+	await get_tree().create_timer(0.1).timeout
+	if spawn_on_start:
+		spawn()
+
+func spawn():
+	if spawn_in_loop:
+		_spawn_loop()
+	else:
+		_spawn_once()
+
+func _spawn_once():
+	var scene_instance
+	scene_instance = scene_to_spawn.instantiate()
+	
+	add_child(scene_instance)
+	spawned.emit(scene_instance)
+	if print_debug:
+		print(debug_name, \" has spawned \", str(scene_instance))
+	if let_go_of_child:
+		scene_instance.reparent(get_tree().get_root())
+	elif make_sibling:
+		scene_instance.reparent(get_parent().get_parent())
+
+func _spawn_loop():
+	while true:
+		_spawn_once()
+		await get_tree().create_timer(spawn_loop_delay + randf_range(delay_variations.x, delay_variations.y)).timeout
+"
+
+[node name="Spawn" type="Marker3D" unique_id=614156473]
+script = SubResource("GDScript_c2tj0")

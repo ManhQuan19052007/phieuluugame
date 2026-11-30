@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://bjnsac8k6fggv"]
+
+[ext_resource type="PackedScene" uid="uid://bjx160hebtkti" path="res://addons/gremlins_toolbox/3Dcomps/gt3D--smoothly_animated_humanoid.tscn" id="1_ulkx6"]
+[ext_resource type="PackedScene" uid="uid://ba38mxvd1v8jk" path="res://addons/gremlins_toolbox/3Dcomps/gt3D--third_person_controller.tscn" id="2_n3jbt"]
+[ext_resource type="PackedScene" uid="uid://ddhiy8y76cxbi" path="res://addons/gremlins_toolbox/assets/meshes/humanoid_gremlin_mesh.tscn" id="3_15qej"]
+
+[sub_resource type="GDScript" id="GDScript_ulkx6"]
+script/source = "extends Node3D
+#Exemple of how easy it is to make a third person character with some animations, now
+
+@onready var tpc = $ThirdPersonController
+@onready var sah = $SmoothlyAnimatedHumanoid
+
+func _process(delta: float) -> void:
+	if tpc.is_on_floor():
+		if tpc.velocity == Vector3.ZERO:
+			sah.set_anim(\"idle\")
+		else:
+			if tpc.is_sprinting:
+				sah.set_anim(\"run\")
+			else:
+				sah.set_anim(\"walk\")
+	else:
+		sah.set_anim(\"jump\")
+"
+
+[node name="ThirdPersonGremlin" type="Node3D" unique_id=1662459232]
+script = SubResource("GDScript_ulkx6")
+
+[node name="ThirdPersonController" parent="." unique_id=1359834994 node_paths=PackedStringArray("mesh") instance=ExtResource("2_n3jbt")]
+mesh = NodePath("HumanoidGremlinMesh")
+
+[node name="MeshInstance3D" parent="ThirdPersonController" index="1" unique_id=2072168535]
+visible = false
+
+[node name="HumanoidGremlinMesh" parent="ThirdPersonController" unique_id=1962145927 instance=ExtResource("3_15qej")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.9001211, 0)
+
+[node name="Skeleton3D" parent="ThirdPersonController/HumanoidGremlinMesh/Skinned Mesh 0" parent_id_path=PackedInt32Array(1962145927, 1365501980) index="0" unique_id=713178605]
+bones/1/position = Vector3(0, 0.04959903, 0.907533)
+bones/1/rotation = Quaternion(0.7904686, 1.3038518e-08, 6.519259e-09, 0.61250275)
+bones/2/rotation = Quaternion(-0.06470268, 1.18597555e-07, -9.617971e-09, 0.9979046)
+bones/3/rotation = Quaternion(-0.0772799, -6.326536e-08, -1.578519e-08, 0.9970095)
+bones/4/rotation = Quaternion(-0.09757904, -5.329069e-09, -1.3191308e-08, 0.99522775)
+bones/5/rotation = Quaternion(0.33586106, -4.620233e-09, 4.2002284e-08, 0.9419116)
+bones/6/rotation = Quaternion(-0.21099578, 1.4679018e-08, -2.851699e-08, 0.97748697)
+bones/7/rotation = Quaternion(-0.016260555, 4.411783e-08, -3.159343e-09, 0.9998678)
+bones/8/rotation = Quaternion(-0.58598727, -0.25602406, -0.352986, 0.6829873)
+bones/9/rotation = Quaternion(0.4354848, 0.57590175, -0.0018215475, 0.69187206)
+bones/10/rotation = Quaternion(0.017182192, -2.037361e-05, 6.705522e-07, 0.99985236)
+bones/11/rotation = Quaternion(-0.008619688, -5.2619725e-08, 1.4901161e-08, 0.99996287)
+bones/12/rotation = Quaternion(-0.016702184, 0.7069121, -0.016702829, 0.7069069)
+bones/13/rotation = Quaternion(4.0042455e-11, -2.0069031e-07, 0.0015136144, 0.9999989)
+bones/14/rotation = Quaternion(3.001142e-08, 6.545519e-11, -0.0011296672, 0.99999934)
+bones/15/rotation = Quaternion(0.2474135, 0.9457944, 0.20344126, 0.053584464)
+bones/16/rotation = Quaternion(-0.00013591818, -7.414294e-05, 4.820712e-05, 1)
+bones/17/rotation = Quaternion(0.0002480745, 8.093215e-05, -0.0005359575, 0.9999999)
+bones/18/rotation = Quaternion(-0.5859873, 0.25602403, 0.35298598, 0.6829872)
+bones/19/rotation = Quaternion(0.4354848, -0.57590187, 0.0018214395, 0.69187194)
+bones/20/rotation = Quaternion(0.017182315, 2.0658596e-05, -5.3271646e-07, 0.99985236)
+bones/21/rotation = Quaternion(-0.008619735, -6.146729e-08, -2.4514156e-07, 0.9999629)
+bones/22/rotation = Quaternion(-0.016702104, -0.70691204, 0.016702767, 0.70690686)
+bones/23/rotation = Quaternion(1.0195729e-10, 1.8434483e-07, -0.0015136183, 0.9999989)
+bones/24/rotation = Quaternion(2.9901678e-08, -5.9124254e-11, 0.0011296476, 0.99999934)
+bones/25/rotation = Quaternion(-0.24741274, 0.9457945, 0.20344141, -0.05358484)
+bones/26/rotation = Quaternion(-0.00013561967, 7.404143e-05, -4.8221096e-05, 1)
+bones/27/rotation = Quaternion(0.00024810428, -8.0989594e-05, 0.00053557847, 0.9999999)
+bones/28/rotation = Quaternion(0.9924843, 0, 2.8870996e-08, 0.12237252)
+bones/29/rotation = Quaternion(0.036589634, -0.0001311982, -4.7907233e-06, 0.99933034)
+bones/30/rotation = Quaternion(-0.529073, -0.00032809377, 0.00034345803, 0.8485762)
+bones/31/rotation = Quaternion(-0.0001371445, 0.9643068, -0.26478744, -0.0004995421)
+bones/32/rotation = Quaternion(-4.6629943e-08, -3.2590805e-08, -1.164242e-10, 1)
+bones/33/rotation = Quaternion(0.9924843, 1.4901161e-08, 6.7055225e-08, 0.122372545)
+bones/34/rotation = Quaternion(0.03658962, -0.00013121823, -4.7851354e-06, 0.9993304)
+bones/35/rotation = Quaternion(-0.52907306, -0.00032810122, 0.00034346688, 0.8485761)
+bones/36/rotation = Quaternion(-0.00013714458, 0.9643068, -0.26478747, -0.00049954205)
+bones/37/rotation = Quaternion(-3.172881e-08, -3.2619944e-08, -6.2172494e-15, 1)
+
+[node name="SmoothlyAnimatedHumanoid" parent="." unique_id=1694408630 instance=ExtResource("1_ulkx6")]
+root_node = NodePath("../ThirdPersonController/HumanoidGremlinMesh")
+anim_player = NodePath("../ThirdPersonController/HumanoidGremlinMesh/AnimationPlayer")
+
+[editable path="ThirdPersonController"]
+[editable path="ThirdPersonController/HumanoidGremlinMesh"]
+[editable path="SmoothlyAnimatedHumanoid"]

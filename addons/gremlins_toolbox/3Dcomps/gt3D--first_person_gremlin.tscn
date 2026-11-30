@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://d31la0t8mwk10"]
+
+[ext_resource type="PackedScene" uid="uid://ddhiy8y76cxbi" path="res://addons/gremlins_toolbox/assets/meshes/humanoid_gremlin_mesh.tscn" id="1_bnke8"]
+[ext_resource type="PackedScene" uid="uid://derwx38ol3ci7" path="res://addons/gremlins_toolbox/3Dcomps/gt3D--first_person_controller_simple.tscn" id="1_p8kow"]
+[ext_resource type="PackedScene" uid="uid://bjx160hebtkti" path="res://addons/gremlins_toolbox/3Dcomps/gt3D--smoothly_animated_humanoid.tscn" id="2_q5omd"]
+
+[sub_resource type="GDScript" id="GDScript_p8kow"]
+script/source = "extends Node3D
+#Exemple of how easy it is to make a first person character with some animations, now
+
+@onready var fpc = $FirstPersonControllerSimple
+@onready var sah = $SmoothlyAnimatedHumanoid
+
+func _process(delta: float) -> void:
+	if fpc.is_on_floor():
+		if fpc.velocity == Vector3.ZERO:
+			sah.set_anim(\"idle\")
+		else:
+			if fpc.is_sprinting:
+				sah.set_anim(\"run\")
+			else:
+				sah.set_anim(\"walk\")
+	else:
+		sah.set_anim(\"jump\")
+"
+
+[node name="FirstPersonGremlin" type="Node3D" unique_id=767744867]
+script = SubResource("GDScript_p8kow")
+
+[node name="FirstPersonControllerSimple" parent="." unique_id=1766773310 node_paths=PackedStringArray("head", "camera") instance=ExtResource("1_p8kow")]
+head = NodePath("HumanoidGremlinMesh")
+camera = NodePath("HumanoidGremlinMesh/Skinned Mesh 0/Skeleton3D/ModifierBoneTarget3D/Camera3D")
+invert_cam = true
+
+[node name="MeshInstance3D" parent="FirstPersonControllerSimple" index="2" unique_id=1353182877]
+visible = false
+
+[node name="HumanoidGremlinMesh" parent="FirstPersonControllerSimple" unique_id=1962145927 instance=ExtResource("1_bnke8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.8992061, 0)
+
+[node name="ModifierBoneTarget3D" type="ModifierBoneTarget3D" parent="FirstPersonControllerSimple/HumanoidGremlinMesh/Skinned Mesh 0/Skeleton3D" parent_id_path=PackedInt32Array(1962145927, 713178605) index="1" unique_id=477538337]
+transform = Transform3D(0.9978082, -0.058675457, -0.030591577, 0.04818557, 0.9611405, -0.2718202, 0.045352086, 0.26975036, 0.9618614, -0.021124534, 1.4789877, 0.020307902)
+bone_name = "head"
+bone = 6
+
+[node name="Camera3D" type="Camera3D" parent="FirstPersonControllerSimple/HumanoidGremlinMesh/Skinned Mesh 0/Skeleton3D/ModifierBoneTarget3D" unique_id=1630703287]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1.0000004, 0, 8.742278e-08, 0, -1.0000002, 0, 0.1, 0.1)
+current = true
+
+[node name="SmoothlyAnimatedHumanoid" parent="." unique_id=1694408630 instance=ExtResource("2_q5omd")]
+root_node = NodePath("../FirstPersonControllerSimple/HumanoidGremlinMesh")
+anim_player = NodePath("../FirstPersonControllerSimple/HumanoidGremlinMesh/AnimationPlayer")
+
+[editable path="FirstPersonControllerSimple"]
+[editable path="FirstPersonControllerSimple/HumanoidGremlinMesh"]

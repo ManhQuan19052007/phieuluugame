@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://dopj0lopof0by"]
+
+[sub_resource type="GDScript" id="GDScript_g5gsk"]
+script/source = "extends Line2D
+
+## The base of the foot, enter a marker2D for best effect
+@export var anchor : Node2D
+## The raycast node to use to check for collisions
+@export var ray : RayCast2D
+## The characterbody2D to which the component is dependent. Don't make it the parent of this node
+@export var chara : CharacterBody2D
+## The step length => the number of pixels the leg can be behind its anchor
+@export var step : float = 100
+## The value in degrees in which the ray rotates depending on where the chara node is going. Set to 0 to disable. If you have multiple instances of this component having the same ray, you should give keep this value the same for all of them to avoid unexpected behaviors.
+@export var ray_rotation : float = 30
+
+var retracted : bool = true
+var foot_pos : Vector2 = Vector2.ZERO
+
+
+func _process(_delta: float) -> void:
+	#rotate ray depending on player movement
+	if chara.velocity.x < 10 and chara.velocity.x > -10:
+		ray.rotation_degrees = 0
+	elif chara.velocity.x > 0:
+		ray.rotation_degrees = ray_rotation * -1
+	elif chara.velocity.x < 0:
+		ray.rotation_degrees = ray_rotation
+	
+	#handle foot connections
+	if !chara.is_on_floor():
+		retracted = true
+	if ray.is_colliding() and retracted:
+		foot_pos = ray.get_collision_point() - self.global_position
+		retracted = false
+	
+	var anchor_pos : Vector2 = anchor.global_position
+	set_point_position(0, anchor_pos)
+	if !retracted:
+		set_point_position(1, foot_pos)
+	else:
+		set_point_position(1, anchor_pos)
+	
+	#check if the foot has to let go
+	var a : Vector2 = get_point_position(0)
+	var b : Vector2 = get_point_position(1)
+	
+	#check if the foot is too far away
+	if a.distance_to(b) > step:
+		retracted = true
+"
+
+[node name="ProceduralTendril" type="Line2D" unique_id=285596968]
+points = PackedVector2Array(0, 0)
+script = SubResource("GDScript_g5gsk")

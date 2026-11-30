@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://314v1exgbkb1"]
+
+[ext_resource type="Script" uid="uid://dml3cv43v1oyp" path="res://Script/Main.cs" id="1_jyhfs"]
+[ext_resource type="PackedScene" uid="uid://d0hrdvf6wufuq" path="res://scenes/levels/level_1.tscn" id="1_sugp2"]
+[ext_resource type="PackedScene" uid="uid://xf0iky1kjebk" path="res://scenes/hud.tscn" id="3_sugp2"]
+
+[node name="Main" type="Node2D" unique_id=1966348462]
+script = ExtResource("1_jyhfs")
+
+[node name="LevelRoot" parent="." unique_id=1758327190 instance=ExtResource("1_sugp2")]
+
+[node name="HUD" parent="." unique_id=96321963 instance=ExtResource("3_sugp2")]
+scale = Vector2(1.87, 1.87)
+transform = Transform2D(1.87, 0, 0, 1.87, 0, 0)

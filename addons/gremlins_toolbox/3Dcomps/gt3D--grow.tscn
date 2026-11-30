@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://bej2ii0f44o50"]
+
+[sub_resource type="GDScript" id="GDScript_1ouaw"]
+script/source = "extends Node3D
+
+#Makes the parent grow, shrink, with supported random size in range
+
+##If true, the growing process will be triggered on spawn
+@export var on_spawn : bool = true
+##The amount of time it will get to grow to full size
+@export var spawn_speed : float = 0.1
+##The amount of time the node will stay at \"maximum\" size before shrinking. Setting it to 0 disables this.
+@export var lifetime : float = 0
+##The amount of time it will get to shrink to nothingness
+@export var despawn_speed : float = 0.1
+##If true, will free the node when it shrinks to nothingness
+@export var free_on_shrink : bool = true
+##The maximum random full size ; setting 0 to max_grow and min_grow will disable the randomness
+@export var max_grow : float = 1
+##The minimum random full size ; setting 0 to max_grow and min_grow will disable the randomness
+@export var min_grow : float = 1
+##Will be fully grown at startup
+@export var grown : bool = false
+@export_group(\"Debug Settings\")
+##If checks, will print debug infos to the console
+@export var print_debug : bool = false
+##Change this name if you need the Grow component to have a custom name in the debug console
+@export var debug_name : String = \"grow_component\"
+
+##Emitted when finished growing. Passes as arg the full size of te parent node
+signal finished_growing(size)
+##Emitted when finished shrinking
+signal finished_shrinking
+
+
+
+func _ready() -> void:
+	if on_spawn:
+		grow()
+	if grown:
+		var a = randf_range(min_grow, max_grow)
+		get_parent().scale = Vector2(a,a)
+		if print_debug:
+			print(debug_name, \" has spawned grown and has the scale \", str(a))
+		finished_growing.emit(get_parent().scale.x)
+
+
+func grow():
+	var a = randf_range(min_grow, max_grow)
+	
+	if print_debug:
+		print(debug_name, \" has started growing to the scale \", str(a), \" and will finish growing in \", str(spawn_speed), \"s\")
+	
+	get_parent().scale = Vector2(0,0)
+	var tween = create_tween()
+	tween.tween_property(get_parent(), \"scale\", Vector3(a,a,a), spawn_speed)
+	await get_tree().create_timer(spawn_speed).timeout
+	finished_growing.emit(get_parent().scale.x)
+	
+	if print_debug:
+		print(debug_name, \"has finished growing, to the scale \", str(a))
+
+
+func despawn():
+	if print_debug:
+		print(debug_name, \" is starting a despawn animation that will last \", str(despawn_speed), \"s\")
+	var tween = create_tween()
+	tween.tween_property(get_parent(), \"scale\", Vector3(0,0,0), despawn_speed)
+	await get_tree().create_timer(despawn_speed+0.2).timeout
+	finished_shrinking.emit()
+
+
+func _on_finished_growing(size: Variant) -> void:
+	if lifetime > 0:
+		await get_tree().create_timer(lifetime).timeout
+		despawn()
+
+func _on_finished_shrinking() -> void:
+	if free_on_shrink:
+		get_parent().queue_free()
+"
+
+[node name="Grow" type="Node3D" unique_id=793963969]
+script = SubResource("GDScript_1ouaw")

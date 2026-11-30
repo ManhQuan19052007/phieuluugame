@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://rur608oor64g"]
+
+[ext_resource type="Texture2D" uid="uid://7axf4hp8igkb" path="res://addons/gremlins_toolbox/assets/images/gremlins_toolbox.png" id="1_mwyxh"]
+
+[sub_resource type="GDScript" id="GDScript_vgyi4"]
+script/source = "extends PanelContainer
+
+
+
+@onready var time_bar = $NotificationBox/TimeLeft
+@onready var title = $NotificationBox/HBoxContainer/Title
+@onready var descr = $NotificationBox/Description
+@onready var audio = $AudioStreamPlayer
+
+@export var notif_stay_time : float = 5
+
+
+func _ready() -> void:
+	audio.play()
+	self.modulate = Color(1,1,1,0)
+	var tween = create_tween()
+	tween.tween_property(self, \"modulate\", Color(1,1,1,1), 0.3)
+
+func set_content(t : String, d : String): #called from the notification thingy
+	title.text = t
+	descr.text = d
+
+
+func _process(_delta: float) -> void:
+	if modulate == Color(1,1,1,1) and time_bar.value == 100:
+		var tween = create_tween()
+		tween.tween_property(time_bar, \"value\", 0.0, notif_stay_time)
+
+func _on_time_left_value_changed(value: float) -> void:
+	if value == 0:
+		var tween = create_tween()
+		tween.tween_property(self, \"modulate\", Color(1,1,1,0), 0.3)
+		await tween.finished
+		self.queue_free()
+"
+
+[node name="PanelContainer" type="PanelContainer" unique_id=610317068]
+custom_minimum_size = Vector2(200, 100)
+offset_right = 100.0
+offset_bottom = 65.0
+script = SubResource("GDScript_vgyi4")
+
+[node name="NotificationBox" type="VBoxContainer" parent="." unique_id=1832073312]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="NotificationBox" unique_id=2111884300]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="NotificationBox/HBoxContainer" unique_id=108709456]
+layout_mode = 2
+texture = ExtResource("1_mwyxh")
+expand_mode = 3
+
+[node name="Title" type="Label" parent="NotificationBox/HBoxContainer" unique_id=1729945787]
+layout_mode = 2
+text = "TITLE"
+
+[node name="Description" type="Label" parent="NotificationBox" unique_id=783488211]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Description"
+
+[node name="TimeLeft" type="ProgressBar" parent="NotificationBox" unique_id=1658644822]
+custom_minimum_size = Vector2(10, 6)
+layout_mode = 2
+step = 0.1
+value = 100.0
+fill_mode = 1
+show_percentage = false
+
+[node name="ColorRect" type="ColorRect" parent="NotificationBox" unique_id=1072271353]
+layout_mode = 2
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=300355282]
+
+[connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]
+[connection signal="value_changed" from="NotificationBox/TimeLeft" to="." method="_on_time_left_value_changed"]

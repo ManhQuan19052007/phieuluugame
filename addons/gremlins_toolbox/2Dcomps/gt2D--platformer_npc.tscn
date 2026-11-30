@@ -1,0 +1,127 @@
+[gd_scene load_steps=2 format=3 uid="uid://cu0xm8suypwub"]
+
+[sub_resource type="GDScript" id="GDScript_5semk"]
+script/source = "extends CharacterBody2D
+
+#Basic platformer npc with different behaviors
+
+##If true and the behavior is calm, will move around
+@export var idle_move : bool = false
+##0 is random, 1 is left, 2 is right
+@export var idle_move_dir : int = 0 #0 rand, 1 left, 2 right
+##The speed of the npc
+@export var speed : float = 300
+##The speed at which the npc chases and flees
+@export var full_speed : float = 500
+##If true, will override the gravity to a custom value
+@export var custom_grav : bool = true
+##Sets the gravity. Is only applied when custom_grav is set to true
+@export var gravity = 4000
+##If a node is set as target, the npc will interact with it depending on its behavior. If calm it will walk towards it. If \"chase\", it will run after it. If \"flee\", it will run away from it.
+@export var target_node : Node2D = null
+##Can be either \"calm\", \"chase\" or \"flee\". The chase and flee behavior will need the target_node to be set to a node in order to function properly
+@export var behavior : String = \"calm\"
+##If true, the npc will turn the other way when calm, walking around and encountering an obstacle.
+@export var turn_on_wall : bool = true
+
+var direction : int # 0 is left 1 is right
+var state : String # going left, etc
+var influer
+
+##Emitted every frame. Passes as arg1 the behavior (\"calm\", \"chase\" or \"flee\") of the npc, and as arg2 its state (\"left\", \"right\", \"idle\" or \"fall\"). Useful for setting animations
+signal state_update(behavior, state)
+
+
+func _ready() -> void:
+	await get_tree().create_timer(0.1).timeout
+	match behavior:
+		\"calm\":
+			if idle_move and target_node == null:
+				_wander_loop()
+		\"chase\":
+			if target_node != null:
+				influer = target_node
+		\"flee\":
+			if target_node != null:
+				influer = target_node
+
+func _wander_loop():
+	while behavior == \"calm\":
+		match idle_move_dir:
+			0:
+				direction = randi_range(0,1)
+			1:
+				direction = 0
+			2:
+				direction = 1
+		await get_tree().create_timer(randf_range(1,10)).timeout
+
+func _process(delta: float) -> void:
+	if not is_on_floor():
+		if custom_grav:
+			velocity.y += gravity * delta
+		else:
+			velocity.y += get_gravity().y * delta
+		velocity.x = lerp(velocity.x, 0.0, 30 * delta)
+		state = \"fall\"
+	else:
+		match behavior:
+			\"calm\":
+				if idle_move and target_node == null:
+					if turn_on_wall:
+						if self.velocity.x == 0:
+							if direction == 0:
+								direction = 1
+							else:
+								direction = 0
+					if direction == 0:
+						self.velocity.x = speed * delta * -1
+						state = \"left\"
+					else:
+						self.velocity.x = speed * delta
+						state = \"right\"
+				elif target_node != null:
+					if target_node.global_position.x < self.global_position.x:
+						self.velocity.x = speed * delta * -1
+						state = \"left\"
+					else:
+						self.velocity.x = speed * delta
+						state = \"right\"
+				else:
+					self.velocity.x = 0
+					state = \"idle\"
+			\"chase\":
+				if influer.global_position.x < self.global_position.x:
+					velocity.x = full_speed * delta * -1
+					state = \"left\"
+				else:
+					velocity.x = full_speed * delta
+					state = \"right\"
+					
+			\"flee\":
+				if influer.global_position.x < self.global_position.x:
+					velocity.x = full_speed * delta
+					state = \"right\"
+				else:
+					velocity.x = full_speed * delta * -1
+					state = \"left\"
+		
+	move_and_slide()
+	
+	state_update.emit(behavior, state)
+
+func start_chase(target):
+	behavior = \"chase\"
+	influer = target
+
+func start_flee(threat):
+	behavior = \"flee\"
+	influer = threat
+
+func start_calm():
+	behavior = \"calm\"
+	_wander_loop()
+"
+
+[node name="PlatformerNpc" type="CharacterBody2D"]
+script = SubResource("GDScript_5semk")

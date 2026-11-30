@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://br6308qnx6x32"]
+
+[sub_resource type="GDScript" id="GDScript_eroug"]
+script/source = "extends CanvasLayer
+
+
+@onready var vbox = $VBoxContainer
+
+var box_scene = preload(\"res://addons/gremlins_toolbox/UIcomps/gtUI--notification_box.tscn\")
+
+
+func _process(_delta: float) -> void:
+	if gremlinst.notif_to_display:
+		spawn_notifbox(gremlinst.notif_title, gremlinst.notif_content)
+		gremlinst.notif_to_display = false
+
+func spawn_notifbox(title : String, descr : String):
+	var box_instance = box_scene.instantiate()
+	add_child(box_instance)
+	box_instance.reparent(vbox)
+	box_instance.set_content(title, descr)
+"
+
+[node name="Notification" type="CanvasLayer" unique_id=344040210]
+script = SubResource("GDScript_eroug")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=562851379]
+offset_left = 7.0
+offset_top = 9.0
+offset_right = 47.0
+offset_bottom = 49.0

@@ -1,0 +1,98 @@
+[gd_scene format=3 uid="uid://dfdm2mq331q81"]
+
+[ext_resource type="AudioStream" uid="uid://bejljx8idcean" path="res://addons/gremlins_toolbox/assets/sfx/sfx--achievement.mp3" id="1_aa582"]
+[ext_resource type="Texture2D" uid="uid://7axf4hp8igkb" path="res://addons/gremlins_toolbox/assets/images/gremlins_toolbox.png" id="1_q14b0"]
+
+[sub_resource type="GDScript" id="GDScript_2q86a"]
+script/source = "extends CanvasLayer
+
+@export var time_shown : float = 4
+@export var refresh_rate : float = 0.25
+@export var title_effects : String = \"[pulse freq=2.0 color=#ffffff40 ease=-2.0][rainbow freq=1.0 sat=0.8 val=1 speed=0.5]\"
+
+@onready var box = $Box
+@onready var img = $Box/HBoxContainer/Image
+@onready var title = $Box/HBoxContainer/VBoxContainer/Title
+@onready var content = $Box/HBoxContainer/VBoxContainer/Content
+
+var unlocked_achievements : Array = []
+
+func _ready() -> void:
+	box.modulate = Color(1,1,1,0)
+	while true:
+		if gremlinst.achievement_to_display:
+			if !unlocked_achievements.has(gremlinst.achievement_title):
+				set_content(gremlinst.achievement_img, gremlinst.achievement_title, gremlinst.achievement_content)
+				show_achievement()
+				gremlinst.achievement_to_display = false
+		await get_tree().create_timer(refresh_rate).timeout
+
+
+func show_achievement():
+	$AchievementSound.play()
+	#fade in
+	box.position.x += 200
+	box.modulate = Color(1,1,1,0)
+	var tween = create_tween().set_parallel()
+	tween.tween_property(box, \"modulate\", Color(1,1,1,1), 0.5)
+	tween.tween_property(box, \"position\", Vector2.ZERO, 0.5)
+	await get_tree().create_timer(time_shown).timeout
+	#fade out
+	var tweenn = create_tween()
+	tweenn.tween_property(box, \"modulate\", Color(1,1,1,0), 0.5)
+	tweenn.tween_property(box, \"position\", Vector2(0, 200), 0.5)
+
+
+func set_content(i : String, t : String, c : String):
+	img.texture = load(i)
+	title.text = title_effects + t
+	content.text = c
+"
+
+[node name="Achievements" type="CanvasLayer" unique_id=1045912282]
+script = SubResource("GDScript_2q86a")
+
+[node name="Box" type="Control" parent="." unique_id=1961639349]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ColorRect" type="ColorRect" parent="Box" unique_id=810729863]
+layout_mode = 0
+offset_left = 1252.0
+offset_top = 893.0
+offset_right = 1911.0
+offset_bottom = 1071.0
+color = Color(0, 0, 0, 0.6117647)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Box" unique_id=1827070248]
+layout_mode = 0
+offset_left = 1266.0
+offset_top = 905.0
+offset_right = 1902.0
+offset_bottom = 1060.0
+
+[node name="Image" type="TextureRect" parent="Box/HBoxContainer" unique_id=130975683]
+layout_mode = 2
+texture = ExtResource("1_q14b0")
+expand_mode = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Box/HBoxContainer" unique_id=1845347707]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Title" type="RichTextLabel" parent="Box/HBoxContainer/VBoxContainer" unique_id=1766485066]
+layout_mode = 2
+size_flags_vertical = 0
+bbcode_enabled = true
+text = "[pulse freq=2.0 color=#ffffff40 ease=-2.0][rainbow freq=1.0 sat=0.8 val=1 speed=0.5]The TITLE for the achievement"
+fit_content = true
+
+[node name="Content" type="Label" parent="Box/HBoxContainer/VBoxContainer" unique_id=1156508337]
+layout_mode = 2
+size_flags_vertical = 3
+text = "The description of the achievement"
+
+[node name="AchievementSound" type="AudioStreamPlayer" parent="." unique_id=1758781843]
+stream = ExtResource("1_aa582")

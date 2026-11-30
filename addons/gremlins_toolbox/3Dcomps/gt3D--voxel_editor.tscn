@@ -1,0 +1,31 @@
+[gd_scene load_steps=2 format=3 uid="uid://b7k83maariyam"]
+
+[sub_resource type="GDScript" id="GDScript_romjd"]
+script/source = "extends Area3D
+
+#Works with the voxel tools plugin only
+#Enables us to edit voxels on real time
+
+##The voxel terrain that this node will edit
+@export var voxel_terrain : Node
+##The action used to dig
+@export var dig : String = \"lclick\"
+##The action used to create
+@export var create : String = \"rclick\"
+##The radius of the VoxelEditor
+@export var radius : float = 2
+
+
+@onready var voxel_tool : VoxelTool = voxel_terrain.get_voxel_tool()
+
+func _input(event: InputEvent) -> void:
+	if Input.is_action_pressed(dig):
+		voxel_tool.mode = VoxelTool.MODE_REMOVE
+		voxel_tool.do_sphere(global_position, radius)
+	if Input.is_action_just_pressed(create):
+		voxel_tool.mode = VoxelTool.MODE_ADD
+		voxel_tool.do_sphere(global_position, radius)
+"
+
+[node name="VoxelEditor" type="Marker3D"]
+script = SubResource("GDScript_romjd")

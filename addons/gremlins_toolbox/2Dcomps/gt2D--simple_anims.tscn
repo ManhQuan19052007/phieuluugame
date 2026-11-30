@@ -1,0 +1,130 @@
+[gd_scene load_steps=2 format=3 uid="uid://bwdcuuiqob8k1"]
+
+[sub_resource type="GDScript" id="GDScript_jptbh"]
+script/source = "@tool
+extends Node2D
+
+##Shows a preview of the animation. Please uncheck and recheck it to see the new changes applied
+@export var preview : bool = true:
+	set(new):
+		preview = !preview
+		if preview:
+			activate()
+		else:
+			stop()
+##If true, plays the animation on spawn
+@export var play_on_start : bool = true
+##The time the animation will play (in seconds). If set to 0, the animation will never stop on its own
+@export var anim_time : float = 0
+
+@export_group(\"Rotation Settings\")
+##Makes the node rotate
+@export var rotate : bool = false
+##The time that it takes to turn 360 degrees. The smaller the faster
+@export var rotate_speed : float = 1
+##To add some randomness and make the node rotate in a less linear way
+@export var speed_variation : Vector2 = Vector2(0, 0)
+
+@export_group(\"Shake Settings\")
+##Make the node shake (changing the position of the node around)
+@export var shake : bool = false
+##Defines the time between each change of position. The smaller the faster
+@export var shake_speed : float = 1
+##The bigger, the more the node will go away from its original position
+@export var shake_amplitude : float = 10
+
+@export_group(\"Breath Settings\")
+##Make the node breath (slowly change of scale)
+@export var breath : bool = false
+##The x value is the scale of the node when it has fully expired, and the y value is the scale of the node when it has fully inspired
+@export var breath_range := Vector2(0.5, 1)
+##The time between the beginning and the end of an inspiration/expiration. The smaller the faster
+@export var breath_speed : float = 1
+
+@export_group(\"Wiggle Settings\")
+##Make the node wiggle (rotate in ping pong between two angles)
+@export var wiggle : bool = false
+##The time between the two angles (the smaller the faster)
+@export var wiggle_speed : float = 1
+##The x value is the first \"anchor\" angle, while the y value is the second
+@export var wiggle_angle := Vector2(-10, 10)
+
+@export_group(\"Displace Settings\")
+##Make the node displace (slowly move from one random position to another)
+@export var displace : bool = false
+##The time that it takes to go from one position to the other. The smaller the faster
+@export var displace_speed : float = 1
+##The bigger, the more the node will go to distant places when displacing
+@export var displace_amplitude : float = 10
+
+var activated : bool = false
+var origin_pos : Vector2
+
+
+func _ready() -> void:
+	origin_pos = self.global_position
+	if play_on_start:
+		activate()
+
+func activate():
+	activated = true
+	if rotate:
+		rotate_loop()
+	if shake:
+		shake_loop()
+	if breath:
+		breath_loop()
+	if wiggle:
+		wiggle_loop()
+	if displace:
+		displace_loop()
+	
+	if anim_time != 0:
+		await get_tree().create_timer(anim_time).timeout
+		stop()
+
+func stop():
+	activated = false
+
+
+func rotate_loop():
+	while activated:
+		var mod := randf_range(speed_variation.x, speed_variation.y)
+		var tween = create_tween()
+		tween.tween_property(get_parent(), \"rotation_degrees\", get_parent().rotation_degrees + 360, rotate_speed * mod)
+		await get_tree().create_timer(rotate_speed * mod).timeout
+
+func shake_loop():
+	while activated:
+		var a := randf_range(shake_amplitude * -1, shake_amplitude)
+		var b := randf_range(shake_amplitude * -1, shake_amplitude)
+		get_parent().global_position = origin_pos + Vector2(a,b)
+		await get_tree().create_timer(shake_speed).timeout
+
+func breath_loop():
+	while activated:
+		var tween = create_tween()
+		tween.tween_property(get_parent(), \"scale\", Vector2(breath_range.x, breath_range.x), breath_speed)
+		tween.tween_property(get_parent(), \"scale\", Vector2(breath_range.y, breath_range.y), breath_speed)
+		await get_tree().create_timer(breath_speed*2).timeout
+
+func wiggle_loop():
+	while activated:
+		var tween = create_tween()
+		tween.tween_property(get_parent(), \"rotation_degrees\", wiggle_angle.x, wiggle_speed)
+		tween.tween_property(get_parent(), \"rotation_degrees\", wiggle_angle.y, wiggle_speed)
+		await get_tree().create_timer(wiggle_speed*2).timeout
+
+func displace_loop():
+	while activated:
+		var a := randf_range(displace_amplitude * -1, displace_amplitude)
+		var b := randf_range(displace_amplitude * -1, displace_amplitude)
+		var tween = create_tween()
+		tween.tween_property(get_parent(), \"global_position\", origin_pos + Vector2(a,b), displace_speed)
+		await get_tree().create_timer(displace_speed).timeout
+"
+
+[node name="SimpleAnims" type="Node2D"]
+script = SubResource("GDScript_jptbh")
+speed_variation = Vector2(1, 1)
+shake_speed = 0.01

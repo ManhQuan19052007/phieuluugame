@@ -1,0 +1,120 @@
+[gd_scene format=3 uid="uid://btil1bvmef8xw"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_d8hxo"]
+
+[sub_resource type="Shader" id="Shader_a7w8h"]
+code = "shader_type spatial;
+
+// Depth Colors
+uniform vec4 primary_color : source_color;
+uniform vec4 secondary_color : source_color;
+
+uniform float roughness = 0.2;
+
+// Wave Normal Maps
+uniform sampler2D normalmap_a : hint_normal;
+uniform sampler2D normalmap_b : hint_normal;
+uniform float normalmap_a_strength : hint_range(0.0, 1.0, 0.01) = 0.5;
+uniform float normalmap_b_strength : hint_range(0.0, 1.0, 0.01) = 0.25;
+uniform vec2 movement_direction = vec2(0.2,0.1);
+uniform float movement_strength = 0.12;
+
+// UV settings
+uniform float uv_scale = 1.0;
+
+uniform sampler2D screen_texture : hint_screen_texture, repeat_disable, filter_nearest;
+uniform sampler2D depth_texture : hint_depth_texture, repeat_disable, filter_nearest;
+
+// Depth  Value
+uniform float depth_distance : hint_range(0.0, 20.0, 0.1) = 4.0;
+uniform float beers_law : hint_range(0.0, 20.0, 0.1) = 12.0;
+uniform float water_transparency : hint_range(0.0, 1.0, 0.01) = 0.05;
+
+
+
+
+
+
+
+float fresnel(float amount, vec3 normal, vec3 view)
+{
+	return pow((1.0 - clamp(dot(normalize(normal), normalize(view)), 0.0, 1.0)), amount);
+}
+
+
+void fragment() {
+	float basic_fresnel = fresnel(3.0, NORMAL, VIEW);
+	
+	vec2 uv = UV * uv_scale;
+	vec2 uv_movement = movement_direction * TIME * movement_strength;
+	
+	vec3 normalmap = texture(normalmap_a, uv + uv_movement).rgb * normalmap_a_strength;
+	normalmap += texture(normalmap_b, uv - uv_movement).rgb * normalmap_b_strength;
+	
+	// Get Depth in World Position (Y)
+	float depth = textureLod(depth_texture, SCREEN_UV, 0.0).r;
+	vec3 screen = textureLod(screen_texture, SCREEN_UV, 0.0).rgb;
+	
+	vec3 ndc = vec3(SCREEN_UV * 2.0 - 1.0, depth);
+	vec4 world = INV_VIEW_MATRIX * INV_PROJECTION_MATRIX * vec4(ndc, 1.0);
+	float depth_texture_y = world.y / world.w;
+	float vertex_y = (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).y;
+	
+	// Set Depth Blend and adjust with Beer's Law
+	float depth_blend = clamp((vertex_y - depth_texture_y) / depth_distance, 0.0, 1.0);
+	depth_blend = exp(-depth_blend * beers_law);
+	
+	ALBEDO = primary_color.rgb + (0.2 * basic_fresnel);
+	ROUGHNESS = roughness * (1.0 - basic_fresnel);
+	NORMAL_MAP = normalmap;
+}"
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_d8hxo"]
+noise_type = 2
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_a7w8h"]
+noise = SubResource("FastNoiseLite_d8hxo")
+seamless = true
+as_normal_map = true
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_a7w8h"]
+noise_type = 2
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_krheh"]
+noise = SubResource("FastNoiseLite_a7w8h")
+seamless = true
+as_normal_map = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bydfb"]
+render_priority = 0
+shader = SubResource("Shader_a7w8h")
+shader_parameter/primary_color = Color(0.007843138, 0, 0.07450981, 1)
+shader_parameter/secondary_color = Color(0, 0, 0, 1)
+shader_parameter/roughness = 0.02
+shader_parameter/normalmap_a = SubResource("NoiseTexture2D_a7w8h")
+shader_parameter/normalmap_b = SubResource("NoiseTexture2D_krheh")
+shader_parameter/normalmap_a_strength = 0.3
+shader_parameter/normalmap_b_strength = 0.4
+shader_parameter/movement_direction = Vector2(0.1, 0.1)
+shader_parameter/movement_strength = 0.5
+shader_parameter/uv_scale = 1.0
+shader_parameter/depth_distance = 0.5
+shader_parameter/beers_law = 12.0
+shader_parameter/water_transparency = 0.0499999988824
+
+[sub_resource type="GDScript" id="GDScript_d8hxo"]
+script/source = "@tool
+extends MeshInstance3D
+
+@export var sub : int = 200:
+	set(value):
+		sub = value
+		mesh.subdivide_width = value
+		mesh.subdivide_depth = value
+"
+
+[node name="WaterPlane" type="MeshInstance3D" unique_id=765190692]
+mesh = SubResource("PlaneMesh_d8hxo")
+surface_material_override/0 = SubResource("ShaderMaterial_bydfb")
+script = SubResource("GDScript_d8hxo")
+sub = 0

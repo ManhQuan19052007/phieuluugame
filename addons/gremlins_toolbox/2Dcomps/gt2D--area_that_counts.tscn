@@ -1,0 +1,108 @@
+[gd_scene load_steps=2 format=3 uid="uid://cra2ox0mw0nv0"]
+
+[sub_resource type="GDScript" id="GDScript_iq7kb"]
+script/source = "@icon(\"res://workbench/assets/icons/IconGodotNode/node_2D/icon_puzzle.png\")
+extends Area2D
+
+##The group that the target nodes are part of
+@export var target_group : String
+##The number of targeted nodes that need to be inside of the AreaThatCounts for the reached_amount() signal to be emitted
+@export var amount_to_get : int = 1
+##The number of targeted nodes that are considered \"inside\" when the AreaThatCounts starts existing ; useful only when needed
+@export var base_amount : int = 0
+##Checks areas ? Bodies ? Both ???
+@export_group(\"What does it check ?\")
+##Will check the group of entering Area2D nodes
+@export var checks_area : bool = true
+##Will check the group of the entering PhysicsBody2D nodes (RigidBody2D, StaticBody2D, CharacterBody2D)
+@export var checks_body : bool = true
+##Settings used for debugging mysterious/unwanted behaviors from the AreaThatCounts
+@export_group(\"Debug settings\")
+##If checks, will print debug infos to the console
+@export var print_debug : bool = false
+##Change this name if you need the AreaThatCounts to have a custom name in the debug console
+@export var debug_name : String = \"area_who_counts\"
+
+var amount : int = 0
+var last_value : int
+
+##Is emitted when receiving a node ; passes as arg the current amount of targeted nodes that are inside of the AreaThatCount
+signal reached_amount(amount)
+##Is emitted when receiving more nodes than what the amount_to_get is set to ; passes as arg the current amount of targeted nodes that aree inside of the AreaThatCount
+signal went_over_amount(amount)
+##Is emitted when the amount of contained targeted nodes goes from the amount_to_get variable to lesser than it ; passes as arg the current amount of targeted nodes that are inside of the AreaThatCounts
+signal went_under_amount(amount)
+##Is emitted when a new targeted node enters the AreaThatCounts ; passes as arg the current amount of targeted nodes that are inside of the AreaThatCount
+signal added_one(amount)
+##Is emitted when a contained targeted node exits the AreaThatCounts ; passes as arg the current amount of targeted nodes that are inside of the AreaThatCount
+signal removed_one(amount)
+
+
+func _ready() -> void:
+	last_value = base_amount
+	amount = base_amount
+
+
+#region main_logic
+func _add_one():
+	last_value = amount
+	amount += 1
+	added_one.emit(amount)
+	_check_amount()
+
+func _remove_one():
+	last_value = amount
+	amount -= 1
+	removed_one.emit(amount)
+	_check_amount()
+
+func _check_amount():
+	if last_value == amount_to_get:
+		if amount < amount_to_get:
+			went_under_amount.emit()
+	else:
+		if amount == amount_to_get:
+			reached_amount.emit(amount_to_get)
+		elif amount > amount_to_get:
+			went_over_amount.emit(amount)
+#endregion
+
+#region signals_handling
+func _on_area_entered(area: Area2D) -> void:
+	if checks_area:
+		if area.is_in_group(target_group):
+			_add_one()
+			if print_debug:
+				print(\"area from group \", target_group, \" entered \", debug_name, \". Amount is now \", str(amount), \" and goal is \", str(amount_to_get))
+
+func _on_area_exited(area: Area2D) -> void:
+	if checks_area:
+		if area.is_in_group(target_group):
+			_remove_one()
+			if print_debug:
+				print(\"area from group \", target_group, \" exited \", debug_name, \". Amount is now \", str(amount), \" and goal is \", str(amount_to_get))
+
+
+func _on_body_entered(body: Node2D) -> void:
+	if checks_body:
+		if body.is_in_group(target_group):
+			_add_one()
+			if print_debug:
+				print(\"body from group \", target_group, \" entered \", debug_name, \". Amount is now \", str(amount), \" and goal is \", str(amount_to_get))
+
+func _on_body_exited(body: Node2D) -> void:
+	if checks_body:
+		if body.is_in_group(target_group):
+			_remove_one()
+			if print_debug:
+				print(\"body from group \", target_group, \" exited \", debug_name, \". Amount is now \", str(amount), \" and goal is \", str(amount_to_get))
+#endregion
+"
+
+[node name="AreaThatCounts" type="Area2D"]
+script = SubResource("GDScript_iq7kb")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="area_exited" from="." to="." method="_on_area_exited"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

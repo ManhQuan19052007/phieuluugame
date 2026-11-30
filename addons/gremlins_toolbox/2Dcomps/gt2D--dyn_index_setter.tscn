@@ -1,0 +1,22 @@
+[gd_scene load_steps=2 format=3 uid="uid://crj3cyxm856sw"]
+
+[sub_resource type="GDScript" id="GDScript_vi5ix"]
+script/source = "@tool
+extends Node2D
+
+#sets the z_index property of the parent node, and refreshes it each frame
+
+
+##If checks, will print debug infos to the console
+@export var print_debug : bool = false
+##Change this name if you need the DynIndexSetter to have a custom name in the debug console
+@export var debug_name : String = \"dynamic_zindex_setter\"
+
+func _process(delta: float) -> void:
+	get_parent().z_index = self.global_position.y
+	if print_debug:
+		print(debug_name, \"is setting the z.index position of its parent to \", str(get_parent().z_index))
+"
+
+[node name="DynIndexSetter" type="Node2D"]
+script = SubResource("GDScript_vi5ix")
